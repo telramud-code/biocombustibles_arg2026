@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodiesel Argentina — Matriz Financiera 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ── DESIGN SYSTEM ── */
+:root{
+  --ink:#0D1117;--ink2:#1C2B3A;--ink3:#2E4057;
+  --rule:#CBD5DF;--rule2:#E4EBF0;
+  --bg:#F7F9FB;--bg2:#EEF2F6;--bg3:#E4EBF0;
+  --panel:#FFFFFF;--text:#0D1117;--muted:#5A7085;--dim:#8EA0AF;
+  --accent:#1A3F6F;--acl:#EBF1F8;
+  --green:#1A6B3C;--gfill:#E6F5ED;--gborder:#A8D5B8;
+  --red:#8B1A1A;--rfill:#FAEAEA;--rborder:#D9A0A0;
+  --amber:#7A4A00;--afill:#FDF3E3;--aborder:#DDB870;
+  --blue:#1A3F6F;--bfill:#EBF1F8;--bborder:#96B4D4;
+  --mono:'Barlow Semi Condensed',sans-serif;
+  --sans:'Barlow',sans-serif;
+  --cond:'Barlow Condensed',sans-serif;
+  --nav-h:48px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:14px;line-height:1.55;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ══════════════════════════════════════════
+   NAV — DESKTOP
+   ══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:var(--panel);border-bottom:2px solid var(--ink);
+  display:flex;align-items:stretch;height:var(--nav-h);
+}
+.nav-logo{
+  font-family:var(--cond);font-size:14px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;
+  color:var(--panel);background:var(--ink);
+  display:flex;align-items:center;padding:0 16px;
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-logo span{color:var(--rule);font-weight:400}
+/* hamburger — hidden on desktop */
+.nav-burger{
+  display:none;background:none;border:none;cursor:pointer;
+  padding:0 14px;align-items:center;justify-content:center;
+  flex-direction:column;gap:5px;flex-shrink:0;
+}
+.nav-burger span{display:block;width:20px;height:2px;background:var(--ink);transition:all .2s}
+.nav-tabs{
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+  align-items:stretch;flex:1;
+}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{
+  padding:0 14px;font-family:var(--cond);font-size:11.5px;font-weight:500;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+  cursor:pointer;white-space:nowrap;transition:all .15s;
+  background:transparent;border:none;
+  border-right:1px solid var(--rule2);
+  border-bottom:2px solid transparent;
+  position:relative;top:2px;
+}
+.nav-tab:hover{color:var(--ink);background:var(--bg2)}
+.nav-tab.active{color:var(--ink);font-weight:600;border-bottom:2px solid var(--ink);background:var(--panel)}
+.nav-badge{
+  margin-left:auto;font-family:var(--cond);font-size:10.5px;font-weight:500;
+  color:var(--muted);white-space:nowrap;padding:0 16px;
+  border-left:1px solid var(--rule);display:flex;align-items:center;
+  letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;
+}
+/* mobile drawer overlay */
+.nav-drawer{
+  display:none;position:fixed;inset:0;z-index:190;
+}
+.nav-drawer-bg{
+  position:absolute;inset:0;background:rgba(13,17,23,.4);
+}
+.nav-drawer-panel{
+  position:absolute;top:0;left:0;bottom:0;width:260px;
+  background:var(--panel);border-right:2px solid var(--ink);
+  padding-top:var(--nav-h);overflow-y:auto;
+}
+.nav-drawer-panel .nav-tab{
+  display:block;width:100%;text-align:left;padding:12px 20px;
+  border-right:none;border-bottom:1px solid var(--rule2);
+  border-left:3px solid transparent;top:0;font-size:13px;
+}
+.nav-drawer-panel .nav-tab.active{
+  border-left:3px solid var(--ink);border-bottom-color:var(--rule2);
+  background:var(--bg2);
+}
+.nav-drawer.open{display:block}
+
+/* ══════════════════════════════════════════
+   LAYOUT
+   ══════════════════════════════════════════ */
+main{padding-top:var(--nav-h)}
+.section{display:none;min-height:calc(100vh - var(--nav-h));padding:24px 24px 48px}
+.section.active{display:block}
+
+/* ── HERO ── */
+.hero{padding:32px 0 24px;position:relative}
+.hero-eyebrow{
+  font-family:var(--cond);font-size:11px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+}
+.hero-title{
+  font-family:var(--cond);font-size:clamp(32px,6vw,72px);font-weight:700;
+  color:var(--ink);line-height:.95;margin-bottom:12px;letter-spacing:-.01em;
+}
+.hero-title em{color:var(--accent);font-style:normal}
+.hero-sub{
+  font-family:var(--sans);font-size:14px;font-weight:300;
+  color:var(--muted);max-width:560px;margin:0 0 24px;line-height:1.6;
+}
+.hero-kpis{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+}
+.kpi-card{background:var(--panel);padding:14px 16px;text-align:left;position:relative}
+.kpi-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.kpi-card.g::after{background:var(--green)}
+.kpi-card.r::after{background:var(--red)}
+.kpi-card.a::after{background:var(--amber)}
+.kpi-card.b::after{background:var(--accent)}
+.kpi-label{
+  font-family:var(--cond);font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.kpi-val{font-family:var(--cond);font-size:22px;font-weight:700;color:var(--ink);line-height:1}
+.kpi-val.g{color:var(--green)}.kpi-val.r{color:var(--red)}.kpi-val.a{color:var(--amber)}
+.kpi-delta{font-family:var(--cond);font-size:11px;font-weight:400;color:var(--muted);margin-top:5px}
+.kpi-delta.up{color:var(--green)}.kpi-delta.dn{color:var(--red)}
+
+/* ── GRIDS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+
+/* ── CARDS ── */
+.card{background:var(--panel);border:1px solid var(--rule);padding:18px 20px;position:relative}
+.card-title{
+  font-family:var(--cond);font-size:11px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--rule2);
+  display:flex;align-items:center;gap:8px;
+}
+.card-title::before{content:'';display:inline-block;width:3px;height:13px;background:var(--accent);flex-shrink:0}
+.chart-wrap{position:relative;width:100%;height:240px}
+.chart-wrap.tall{height:300px}
+.chart-wrap.short{height:180px}
+
+/* ── DATA TABLES ── */
+.dt{width:100%;border-collapse:collapse;font-family:var(--cond);font-size:12px}
+.dt th{
+  padding:7px 10px;text-align:left;color:var(--muted);font-weight:600;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--ink);
+  white-space:nowrap;background:var(--bg2);
+}
+.dt th.r{text-align:right}
+.dt td{padding:6px 10px;border-bottom:1px solid var(--rule2);color:var(--text);white-space:nowrap}
+.dt td.r{text-align:right;font-variant-numeric:tabular-nums}
+.dt td.bold{font-weight:600}
+.dt tr:last-child td{border-bottom:none}
+.dt tr.total td{background:var(--bg2);font-weight:700;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.dt tr.subtotal td{color:var(--muted);font-size:11px}
+.dt tr:hover td{background:var(--bg2)}
+.dt tr.total:hover td{background:var(--bg3)}
+.tag{
+  display:inline-block;padding:2px 6px;border-radius:1px;
+  font-size:9.5px;font-weight:700;font-family:var(--cond);letter-spacing:.05em;text-transform:uppercase;
+}
+.tag.g{background:var(--gfill);color:var(--green);border:1px solid var(--gborder)}
+.tag.r{background:var(--rfill);color:var(--red);border:1px solid var(--rborder)}
+.tag.a{background:var(--afill);color:var(--amber);border:1px solid var(--aborder)}
+.tag.b{background:var(--bfill);color:var(--blue);border:1px solid var(--bborder)}
+
+/* ── SECTION HEADERS — sticky below fixed nav ── */
+.sec-header{
+  position:sticky;top:var(--nav-h);z-index:100;
+  background:var(--bg);
+  margin-bottom:20px;padding:10px 0 12px;
+  border-bottom:2px solid var(--ink);
+  display:flex;flex-direction:column;gap:4px;
+}
+.sec-title{font-family:var(--cond);font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1}
+.sec-desc{font-size:13px;font-weight:300;color:var(--muted);max-width:680px;line-height:1.5}
+.sec-source{font-family:var(--cond);font-size:10px;font-weight:500;color:var(--dim);letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+
+/* ── SLIDERS ── */
+.slider-panel{background:var(--bg2);border:1px solid var(--rule);padding:16px 18px}
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.slider-row:last-child{margin-bottom:0}
+.slider-label{
+  font-family:var(--cond);font-size:11px;font-weight:500;
+  color:var(--muted);width:200px;flex-shrink:0;
+}
+input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer;height:3px}
+.slider-val{
+  font-family:var(--cond);font-size:13px;font-weight:700;
+  color:var(--accent);width:90px;text-align:right;flex-shrink:0;
+}
+
+/* ── RESULT BOX ── */
+.result-box{
+  background:var(--bg);border:1px solid var(--rule);padding:16px;margin-top:14px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;
+}
+.res-item{text-align:center;padding:12px 8px;border-right:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.res-item:nth-child(even){border-right:none}
+.res-label{font-family:var(--cond);font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.res-val{font-family:var(--cond);font-size:18px;font-weight:700}
+.res-val.g{color:var(--green)}.res-val.r{color:var(--red)}.res-val.a{color:var(--amber)}.res-val.w{color:var(--ink)}
+
+/* ── HEATMAP ── */
+.heatmap-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.heatmap{border-collapse:collapse;font-family:var(--cond);font-size:11px;width:100%}
+.heatmap th{
+  padding:5px 8px;color:var(--muted);font-size:9.5px;font-weight:600;
+  text-align:center;white-space:nowrap;background:var(--bg2);
+  letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--rule);
+}
+.heatmap th.row-head{text-align:left;padding-left:10px}
+.heatmap td{
+  padding:6px 8px;text-align:center;font-weight:600;cursor:default;
+  transition:filter .1s;white-space:nowrap;border:1px solid rgba(255,255,255,.5);
+  font-size:10.5px;
+}
+.heatmap td:hover{filter:brightness(.92)}
+.heatmap td.row-label{
+  background:var(--bg2);color:var(--muted);font-weight:500;text-align:left;
+  padding-left:10px;cursor:default;border:1px solid var(--rule);font-size:10px;
+}
+.heatmap td.row-label:hover{filter:none}
+
+/* ── SCENARIO TABS ── */
+.scen-tabs{display:flex;gap:0;margin-bottom:18px;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.scen-tab{
+  padding:7px 16px;font-family:var(--cond);font-size:11.5px;font-weight:500;
+  letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .15s;
+  border:none;color:var(--muted);background:var(--bg2);
+  border-right:1px solid var(--rule);border-bottom:2px solid transparent;
+  position:relative;top:2px;
+}
+.scen-tab:hover{color:var(--ink);background:var(--bg3)}
+.scen-tab.active{color:var(--panel);background:var(--ink);border-bottom-color:var(--ink)}
+.scen-content{display:none}
+.scen-content.active{display:block}
+
+/* ── DIVIDER / NOTE ── */
+.divider{height:1px;background:var(--rule);margin:20px 0}
+.note-box{
+  background:var(--bfill);border-left:3px solid var(--accent);
+  padding:9px 12px;font-family:var(--cond);font-size:11px;font-weight:400;
+  color:var(--muted);line-height:1.6;margin-top:10px;
+}
+.note-box strong{color:var(--ink);font-weight:600}
+
+/* ── MISC ── */
+.overflow-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.reveal{animation:fadeIn .3s ease both}
+.reveal-2{animation:fadeIn .3s .07s ease both}
+.reveal-3{animation:fadeIn .3s .14s ease both}
+.reveal-4{animation:fadeIn .3s .21s ease both}
+
+/* ── THEME TOGGLE BUTTON ── */
+.theme-toggle{
+  display:flex;align-items:center;justify-content:center;
+  background:none;border:1px solid var(--rule);cursor:pointer;
+  width:34px;height:26px;flex-shrink:0;margin:auto 10px;
+  border-radius:3px;transition:all .2s;color:var(--muted);
+}
+.theme-toggle:hover{background:var(--bg2);color:var(--ink);border-color:var(--ink)}
+.theme-toggle svg{width:14px;height:14px;fill:currentColor;pointer-events:none}
+.icon-sun{display:none}
+.icon-moon{display:block}
+
+/* ── AUTHOR IN NAV ── */
+.nav-author{
+  display:flex;align-items:center;gap:8px;
+  padding:0 14px;border-left:1px solid var(--rule);
+  flex-shrink:0;
+}
+.nav-author-logo{
+  width:24px;height:24px;object-fit:contain;flex-shrink:0;
+  /* Logo has white background — multiply hides white in light mode */
+  mix-blend-mode:multiply;
+  border-radius:2px;
+}
+.nav-author-text{
+  font-family:var(--cond);font-size:10px;font-weight:400;
+  color:var(--muted);letter-spacing:.02em;line-height:1.3;
+  white-space:nowrap;
+}
+.nav-author-text strong{color:var(--ink);font-weight:700}
+
+/* ══════════════════════════════════════════
+   DARK MODE
+   ══════════════════════════════════════════ */
+[data-theme="dark"]{
+  --ink:#E8F0F7;--ink2:#C4D4E4;--ink3:#9EBBD4;
+  --rule:#2A3F55;--rule2:#1E3048;
+  --bg:#0A1520;--bg2:#0F1E2E;--bg3:#162436;
+  --panel:#0D1929;--text:#E8F0F7;--muted:#6E90AB;--dim:#3E607A;
+  --accent:#4A9EDB;--acl:#0F2035;
+  --green:#3EAD6A;--gfill:#0A2018;--gborder:#1E5C38;
+  --red:#D96060;--rfill:#200A0A;--rborder:#5C1E1E;
+  --amber:#D4902A;--afill:#221400;--aborder:#5C3A0A;
+  --blue:#4A9EDB;--bfill:#0A1830;--bborder:#1E4A70;
+}
+[data-theme="dark"] .icon-sun{display:block}
+[data-theme="dark"] .icon-moon{display:none}
+[data-theme="dark"] .nav-logo{background:var(--rule);color:var(--ink)}
+[data-theme="dark"] .nav-logo span{color:var(--muted)}
+[data-theme="dark"] .scen-tab.active{background:var(--rule);color:var(--ink)}
+[data-theme="dark"] .nav-drawer-panel{border-right-color:var(--rule)}
+[data-theme="dark"] .heatmap td{border-color:rgba(10,21,32,.6)}
+[data-theme="dark"] .dt tr.total td{border-top-color:var(--rule);border-bottom-color:var(--rule)}
+[data-theme="dark"] .sec-header{background:var(--bg);border-bottom-color:var(--rule)}
+[data-theme="dark"] .nav-author-logo{
+  /* screen blend: white areas become transparent on dark bg, colours are preserved */
+  mix-blend-mode:screen;
+}
+/* smooth all color transitions */
+*{transition:background-color .25s,border-color .25s,color .2s}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — TABLET  (≤1024px)
+   ══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .chart-wrap{height:220px}
+  .chart-wrap.tall{height:280px}
+  .section{padding:20px 16px 40px}
+  .nav-tab{padding:0 10px;font-size:11px}
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE  (≤768px)
+   ══════════════════════════════════════════ */
+@media(max-width:768px){
+  :root{--nav-h:48px}
+
+  /* Nav: hide tab row, show burger */
+  .nav-tabs{display:none}
+  .nav-badge{display:none}
+  .nav-burger{display:flex}
+  /* On mobile show logo only, hide text label */
+  .nav-author-text{display:none}
+  .nav-author{padding:0 10px;border-left:none}
+
+  /* Layout */
+  .section{padding:16px 12px 40px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .grid-auto{grid-template-columns:1fr}
+
+  /* Hero */
+  .hero{padding:20px 0 16px}
+  .hero-kpis{grid-template-columns:1fr 1fr}
+  .hero-sub{font-size:13px}
+
+  /* Charts — shorter on mobile */
+  .chart-wrap{height:200px}
+  .chart-wrap.tall{height:240px}
+  .chart-wrap.short{height:160px}
+
+  /* Cards */
+  .card{padding:14px 12px}
+  .sec-title{font-size:20px}
+
+  /* Sliders — stack vertically */
+  .slider-row{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:16px}
+  .slider-label{width:100%}
+  input[type=range]{width:100%}
+  .slider-val{width:100%;text-align:left}
+
+  /* Result box — 2 cols */
+  .result-box{grid-template-columns:1fr 1fr}
+  .res-item{border-right:1px solid var(--rule2) !important}
+  .res-item:nth-child(2n){border-right:none !important}
+
+  /* Scenario tabs — scrollable */
+  .scen-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .scen-tabs::-webkit-scrollbar{display:none}
+  .scen-tab{white-space:nowrap;font-size:11px;padding:6px 12px}
+
+  /* Heatmap — smaller text */
+  .heatmap th,.heatmap td{padding:4px 5px;font-size:9px}
+
+  /* KPI cards — compact */
+  .kpi-val{font-size:18px}
+  .kpi-card{padding:10px 12px}
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE  (≤420px)
+   ══════════════════════════════════════════ */
+@media(max-width:420px){
+  .hero-kpis{grid-template-columns:1fr}
+  .hero-title{font-size:clamp(28px,10vw,42px)}
+  .result-box{grid-template-columns:1fr}
+  .res-item{border-right:none !important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Biodiesel <span>ARG</span></div>
+  <button class="nav-burger" onclick="toggleDrawer()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('overview',this)">01 · Overview</button>
+    <button class="nav-tab" onclick="showSection('costos',this)">02 · Estructura de Costos</button>
+    <button class="nav-tab" onclick="showSection('precios',this)">03 · Precios & Márgenes</button>
+    <button class="nav-tab" onclick="showSection('breakeven',this)">04 · Breakeven Dinámico</button>
+    <button class="nav-tab" onclick="showSection('heatmap',this)">05 · Grilla de Sensibilidad</button>
+    <button class="nav-tab" onclick="showSection('escenarios',this)">06 · Escenarios 2026–2030</button>
+    <button class="nav-tab" onclick="showSection('exportacion',this)">07 · Mercado Exportador</button>
+    <button class="nav-tab" onclick="showSection('surtidor',this)">08 · Precio Surtidor & Inflación</button>
+  </div>
+  <div class="nav-author">
+    <img class="nav-author-logo" src="data:image/jpeg;base64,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" alt="FF+A">
+    <div class="nav-author-text">Elaborado por<br><strong>Fernando FASCIE</strong> — FF+A</div>
+  </div>
+  <div class="nav-badge">Feb. 2026</div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro" aria-label="Cambiar tema">
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 4.5a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0112 4.5zm0 12a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5a.75.75 0 01.75-.75zm7.5-7.5a.75.75 0 010 1.5h-1.5a.75.75 0 010-1.5h1.5zm-13.5 0a.75.75 0 010 1.5H4.5a.75.75 0 010-1.5H6zm10.773-4.227a.75.75 0 011.06 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061zm-9.193 9.193a.75.75 0 011.06 1.06L6.58 17.078a.75.75 0 11-1.06-1.06l1.06-1.062zm9.193 1.06a.75.75 0 010 1.061l-1.06 1.06a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0zM6.58 6.933a.75.75 0 010 1.06L5.52 9.054a.75.75 0 01-1.06-1.06l1.06-1.061a.75.75 0 011.06 0zM12 8.25a3.75 3.75 0 110 7.5 3.75 3.75 0 010-7.5z"/></svg>
+  </button>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="nav-drawer" onclick="closeDrawerOnBg(event)">
+  <div class="nav-drawer-bg"></div>
+  <div class="nav-drawer-panel">
+    <button class="nav-tab active" onclick="showSection('overview',this);closeDrawer()">01 · Overview</button>
+    <button class="nav-tab" onclick="showSection('costos',this);closeDrawer()">02 · Estructura de Costos</button>
+    <button class="nav-tab" onclick="showSection('precios',this);closeDrawer()">03 · Precios & Márgenes</button>
+    <button class="nav-tab" onclick="showSection('breakeven',this);closeDrawer()">04 · Breakeven Dinámico</button>
+    <button class="nav-tab" onclick="showSection('heatmap',this);closeDrawer()">05 · Grilla de Sensibilidad</button>
+    <button class="nav-tab" onclick="showSection('escenarios',this);closeDrawer()">06 · Escenarios 2026–2030</button>
+    <button class="nav-tab" onclick="showSection('exportacion',this);closeDrawer()">07 · Mercado Exportador</button>
+    <button class="nav-tab" onclick="showSection('surtidor',this);closeDrawer()">08 · Precio Surtidor & Inflación</button>
+    <div style="padding:16px 20px;border-top:1px solid var(--rule);display:flex;align-items:center;gap:10px;margin-top:8px">
+      <img style="width:22px;height:22px;object-fit:contain;mix-blend-mode:multiply" src="data:image/jpeg;base64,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" alt="FF+A">
+      <div style="font-family:var(--cond);font-size:10.5px;color:var(--muted);line-height:1.4">Elaborado por<br><strong style="color:var(--ink);font-weight:700">Fernando FASCIE</strong> — FF+A</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════ 01 OVERVIEW ══════════════ -->
+<section class="section active" id="sec-overview">
+  <div class="hero reveal">
+    <div class="hero-eyebrow">Análisis Financiero Cuantitativo · Marzo 2026</div>
+    <h1 class="hero-title">Mercado de <em>Biodiesel</em><br>Argentina</h1>
+    <p class="hero-sub">Matriz productiva exhaustiva: costos desagregados, precios regulados, breakeven dinámico y escenarios de sensibilización 2026–2030. Fuentes: Sec. Energía · BCR · Cbonds · MAGYP · INDEC</p>
+  </div>
+  <div class="hero-kpis reveal-2">
+    <div class="kpi-card r">
+      <div class="kpi-label">Ociosidad capacidad</div>
+      <div class="kpi-val r">~79%</div>
+      <div class="kpi-delta dn">Cap. instalada: 4,6 Mt/año</div>
+    </div>
+    <div class="kpi-card b">
+      <div class="kpi-label">Precio regulado (feb.26)</div>
+      <div class="kpi-val">$1.842.796</div>
+      <div class="kpi-delta">ARS/ton · ~USD 1.371/ton</div>
+    </div>
+    <div class="kpi-card a">
+      <div class="kpi-label">Aceite soja FOB (mar.26)</div>
+      <div class="kpi-val a">USD 1.207</div>
+      <div class="kpi-delta dn">Máximo desde oct.2023</div>
+    </div>
+    <div class="kpi-card r">
+      <div class="kpi-label">Producción H1 2025</div>
+      <div class="kpi-val r">445.983 t</div>
+      <div class="kpi-delta dn">Mínimo histórico desde 2009</div>
+    </div>
+    <div class="kpi-card r">
+      <div class="kpi-label">Exportaciones H1 2025</div>
+      <div class="kpi-val r">~30.000 t</div>
+      <div class="kpi-delta dn">Mínimo absoluto histórico</div>
+    </div>
+    <div class="kpi-card g">
+      <div class="kpi-label">Margen planta grande (feb.26)</div>
+      <div class="kpi-val g">+USD 200</div>
+      <div class="kpi-delta up">/ton · Frágil si aceite sube</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="grid-2 reveal-3">
+    <div class="card">
+      <div class="card-title">Producción Histórica de Biodiesel (Miles de toneladas)</div>
+      <div class="chart-wrap"><canvas id="chartProd"></canvas></div>
+      <div class="note-box"><strong>Fuente:</strong> Secretaría de Energía / BCR. * 2025 proyección Oil World. La producción del H1 2025 (445.983 t) es la más baja desde 2009.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Capacidad Instalada vs. Producción Real (Mt)</div>
+      <div class="chart-wrap"><canvas id="chartCap"></canvas></div>
+      <div class="note-box"><strong>Fuente:</strong> Sec. Energía / BCR. Capacidad instalada: 4,6 Mt/año (constante desde 2017). Brecha actual: 3,65 Mt ociosas.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card reveal-4">
+    <div class="card-title">Radiografía del Sector: Indicadores Clave 2017–2025</div>
+    <div class="overflow-x">
+    <table class="dt">
+      <thead><tr>
+        <th>Año</th><th class="r">Prod. (t)</th><th class="r">Export. (t)</th><th class="r">Vta. int. (t)</th><th class="r">Export. (USD M)</th><th class="r">Cap. usada</th><th class="r">Precio reg. (USD/t)</th><th class="r">Aceite soja (USD/t)</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>2017</td><td class="r bold">3.025.000</td><td class="r">2.050.000</td><td class="r">975.000</td><td class="r bold" style="color:var(--green)">1.850</td><td class="r"><span class="tag g">75%</span></td><td class="r">~680</td><td class="r">~760</td><td><span class="tag g">RÉCORD</span></td></tr>
+        <tr><td>2018</td><td class="r">2.100.000</td><td class="r">1.250.000</td><td class="r">850.000</td><td class="r">1.100</td><td class="r"><span class="tag a">52%</span></td><td class="r">~590</td><td class="r">~720</td><td><span class="tag a">CIERRE EE.UU.</span></td></tr>
+        <tr><td>2019</td><td class="r">1.510.000</td><td class="r">720.000</td><td class="r">790.000</td><td class="r">820</td><td class="r"><span class="tag a">39%</span></td><td class="r">~520</td><td class="r">~680</td><td><span class="tag r">CRISIS</span></td></tr>
+        <tr><td>2020</td><td class="r">1.150.000</td><td class="r">410.000</td><td class="r">740.000</td><td class="r">380</td><td class="r"><span class="tag r">29%</span></td><td class="r">~450</td><td class="r">~690</td><td><span class="tag r">PANDEMIA</span></td></tr>
+        <tr><td>2021</td><td class="r">1.600.000</td><td class="r">840.000</td><td class="r">760.000</td><td class="r">850</td><td class="r"><span class="tag a">41%</span></td><td class="r">~620</td><td class="r">~1.020</td><td><span class="tag a">RECUPERAC.</span></td></tr>
+        <tr><td>2022</td><td class="r">1.820.000</td><td class="r">1.200.000</td><td class="r">620.000</td><td class="r bold" style="color:var(--green)">1.850</td><td class="r"><span class="tag a">47%</span></td><td class="r">~800</td><td class="r">~1.480</td><td><span class="tag g">BUEN AÑO</span></td></tr>
+        <tr><td>2023</td><td class="r">872.000</td><td class="r">160.000</td><td class="r">712.000</td><td class="r">348</td><td class="r"><span class="tag r">22%</span></td><td class="r">~750</td><td class="r">~900</td><td><span class="tag r">SEQUÍA</span></td></tr>
+        <tr><td>2024</td><td class="r">~1.220.000</td><td class="r">~310.000</td><td class="r">~910.000</td><td class="r">~360</td><td class="r"><span class="tag r">30%</span></td><td class="r">~1.028</td><td class="r">~920</td><td><span class="tag a">RECUP. PARCIAL</span></td></tr>
+        <tr class="total"><td>2025 (H1)*</td><td class="r">445.983</td><td class="r">~30.000</td><td class="r">384.326</td><td class="r" style="color:var(--red)">~35</td><td class="r"><span class="tag r">~19%</span></td><td class="r">~1.150</td><td class="r">~1.090</td><td><span class="tag r">MÍNIMO HIST.</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note-box"><strong>Fuentes:</strong> BCR Informativo Semanal ago.2025 · Sec. Energía INDEC-SESCO · Agrositio ago.2024 · Cbonds (aceite soja). * H1 2025 datos oficiales; H2 proyectados.</div>
+  </div>
+</section>
+
+<!-- ══════════════ 02 COSTOS ══════════════ -->
+<section class="section" id="sec-costos">
+  <div class="sec-header reveal">
+    <div class="sec-title">Estructura de Costos Desagregada</div>
+    <div class="sec-desc">Comparación gran planta integrada (Carbio) vs. planta mediana vs. PyME, con fórmula oficial Res. 963/2023 aplicada a diferentes niveles de precio de aceite de soja.</div>
+    <div class="sec-source">Fuentes: Res. 963/2023 Sec. Energía · BCR Radiografía Santa Fe · Carbio · La Nación 31/07/2025</div>
+  </div>
+
+  <div class="grid-2 reveal-2">
+    <div class="card">
+      <div class="card-title">Composición del costo — Planta grande integrada (aceite USD 1.100/t)</div>
+      <div class="chart-wrap"><canvas id="chartCostoDonut"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Costo total por tipo de planta según precio del aceite</div>
+      <div class="chart-wrap"><canvas id="chartCostoBar"></canvas></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card reveal-3">
+    <div class="card-title">Matriz de Costos Desagregados por Tipo de Planta (USD/ton biodiesel)</div>
+    <div class="overflow-x">
+    <table class="dt">
+      <thead><tr>
+        <th style="width:220px">Componente de Costo</th>
+        <th class="r">Gran Planta Integrada</th><th class="r">% del Total</th>
+        <th class="r">Planta Mediana</th><th class="r">% del Total</th>
+        <th class="r">PyME Chica</th><th class="r">% del Total</th>
+        <th>Naturaleza</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="bold">Aceite de soja (insumo)</td><td class="r" style="color:var(--gold)">905–940</td><td class="r">78–82%</td><td class="r">950–1.010</td><td class="r">77–80%</td><td class="r">980–1.050</td><td class="r">75–79%</td><td><span class="tag a">Variable</span></td></tr>
+        <tr class="subtotal"><td>↳ Prima integración / transporte</td><td class="r" style="color:var(--green)">0 (integrada)</td><td class="r">—</td><td class="r">+40 a +80</td><td class="r">+3–6%</td><td class="r">+60 a +120</td><td class="r">+5–9%</td><td><span class="tag a">Variable</span></td></tr>
+        <tr><td class="bold">Metanol (factor 0,115 t/t)</td><td class="r">62–78</td><td class="r">5–7%</td><td class="r">65–85</td><td class="r">5–7%</td><td class="r">70–90</td><td class="r">5–7%</td><td><span class="tag a">Variable</span></td></tr>
+        <tr><td class="bold">Energía (gas + electricidad)</td><td class="r">22–28</td><td class="r">2–3%</td><td class="r">28–40</td><td class="r">2–3%</td><td class="r">35–55</td><td class="r">3–4%</td><td><span class="tag b">Semifijo</span></td></tr>
+        <tr><td class="bold">Mano de obra</td><td class="r">16–22</td><td class="r">1–2%</td><td class="r">22–35</td><td class="r">2–3%</td><td class="r">30–50</td><td class="r">2–4%</td><td><span class="tag b">Semifijo</span></td></tr>
+        <tr><td class="bold">Catalizador NaOH / KOH</td><td class="r">5–8</td><td class="r"><1%</td><td class="r">6–10</td><td class="r"><1%</td><td class="r">7–12</td><td class="r"><1%</td><td><span class="tag a">Variable</span></td></tr>
+        <tr><td class="bold">Amortización de capital</td><td class="r">18–24</td><td class="r">1–2%</td><td class="r">25–40</td><td class="r">2–3%</td><td class="r">30–55</td><td class="r">2–4%</td><td><span class="tag g">Fijo</span></td></tr>
+        <tr><td class="bold">Logística / certificación</td><td class="r">10–18</td><td class="r">1%</td><td class="r">15–25</td><td class="r">1–2%</td><td class="r">20–35</td><td class="r">2–3%</td><td><span class="tag b">Semifijo</span></td></tr>
+        <tr><td class="bold">Retorno de capital (3% oficial)</td><td class="r">33–36</td><td class="r">3%</td><td class="r">35–40</td><td class="r">3%</td><td class="r">37–45</td><td class="r">3%</td><td><span class="tag g">Fijo</span></td></tr>
+        <tr class="total"><td class="bold">COSTO BRUTO TOTAL</td><td class="r bold" style="color:var(--steel)">1.071–1.154</td><td class="r bold">100%</td><td class="r bold" style="color:var(--amber)">1.196–1.325</td><td class="r bold">100%</td><td class="r bold" style="color:var(--red)">1.269–1.512</td><td class="r bold">100%</td><td>—</td></tr>
+        <tr><td>Crédito glicerina (−90 kg/t biodiesel)</td><td class="r" style="color:var(--green)">−15 a −18</td><td class="r">—</td><td class="r" style="color:var(--green)">−13 a −16</td><td class="r">—</td><td class="r" style="color:var(--green)">−10 a −14</td><td class="r">—</td><td><span class="tag g">Ingreso</span></td></tr>
+        <tr class="total"><td class="bold">COSTO NETO (post-glicerina)</td><td class="r bold" style="color:var(--green)">~1.053–1.136</td><td class="r">—</td><td class="r bold" style="color:var(--amber)">~1.180–1.309</td><td class="r">—</td><td class="r bold" style="color:var(--red)">~1.255–1.498</td><td class="r">—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note-box"><strong>Supuesto base:</strong> Aceite soja FOB ~USD 1.100/t (rango abr.–nov.2025). Factor consumo oficial: 1,04 tn aceite/tn biodiesel × factor adquisición 1,09 = <strong>1,135 tn aceite efectivo por tn biodiesel producida</strong>. Retorno de capital 3% per Res. 963/2023 (industria reclama mínimo 8–12%). Metanol: factor 0,115 tn/tn biodiesel × precio mercado ~USD 530/tn = ~USD 61/tn.</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card reveal-4">
+    <div class="card-title">Waterfall de Costos — Gran planta integrada con aceite a USD 1.130/t</div>
+    <div id="waterfall-container" style="padding:8px 0"></div>
+    <div class="note-box"><strong>Interpretación:</strong> La barra de aceite domina visualmente el costo total. Cualquier movimiento en el precio del aceite de ~USD 100/tn impacta el costo final en ~USD 114/tn (factor 1,135). A USD 1.371/tn de precio regulado (feb.26) y USD 1.130/tn de aceite, el margen bruto es ~USD 190/tn para plantas grandes, versus pérdidas para PyMEs no integradas.</div>
+  </div>
+</section>
+
+<!-- ══════════════ 03 PRECIOS & MÁRGENES ══════════════ -->
+<section class="section" id="sec-precios">
+  <div class="sec-header reveal">
+    <div class="sec-title">Precios Regulados & Evolución de Márgenes</div>
+    <div class="sec-desc">Serie histórica de precios mínimos de adquisición fijados por la Secretaría de Energía (Res. 963/2023), convertidos a USD, versus cotización del aceite de soja FOB Argentina.</div>
+    <div class="sec-source">Fuentes: Boletín Oficial (Resoluciones 963/2023 a 24/2026) · Cbonds · MAGYP Informe Diario feb./mar. 2026</div>
+  </div>
+
+  <div class="card reveal-2">
+    <div class="card-title">Precio Regulado Biodiesel vs. Aceite Soja FOB — Serie 2024–2026 (USD/ton)</div>
+    <div class="chart-wrap tall"><canvas id="chartPrecioMarg"></canvas></div>
+    <div class="note-box"><strong>★ Nov.2025:</strong> Ajuste del +6,17% tras paralización de 25 plantas por precios por debajo de costos (sept.2025). <strong>★★ Mar.2026:</strong> Aceite soja a ~USD 1.207/tn por tensiones en Medio Oriente (Infobae, 09/03/2026), presionando el margen. <strong>★★★ Sep.2025:</strong> Sin ajuste durante 3 meses — período de mayores pérdidas del sector.</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card reveal-3">
+    <div class="card-title">Tabla Detallada: Precios Oficiales, Tipo de Cambio y Márgenes por Empresa</div>
+    <div class="overflow-x">
+    <table class="dt">
+      <thead><tr>
+        <th>Resolución</th><th>Mes</th><th class="r">Precio (ARS/t)</th><th class="r">TC ref. (ARS/USD)</th><th class="r">Precio (USD/t)</th><th class="r">Aceite soja (USD/t)</th><th class="r">Margen Gran Planta</th><th class="r">Margen PyME</th><th>Contexto</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="bold">Res. 385/2024</td><td>Oct. 2024</td><td class="r">$1.004.562</td><td class="r">~1.140</td><td class="r" style="color:var(--red)">~881</td><td class="r">~900</td><td class="r"><span class="tag r">−USD 50</span></td><td class="r"><span class="tag r">−USD 220</span></td><td><span class="tag r">PÉRDIDAS</span></td></tr>
+        <tr><td>Res. s/n</td><td>Nov. 2024</td><td class="r">$1.066.367</td><td class="r">~1.135</td><td class="r">~940</td><td class="r">~940</td><td class="r"><span class="tag a">~USD 0</span></td><td class="r"><span class="tag r">−USD 170</span></td><td><span class="tag a">EQUILIBRIO</span></td></tr>
+        <tr><td>Res. s/n</td><td>Feb. 2025</td><td class="r">$1.116.867</td><td class="r">~1.240</td><td class="r">~900</td><td class="r">~880</td><td class="r"><span class="tag a">+USD 20</span></td><td class="r"><span class="tag r">−USD 100</span></td><td><span class="tag a">FRÁGIL</span></td></tr>
+        <tr><td>Res. s/n</td><td>May. 2025</td><td class="r">$1.254.506</td><td class="r">~1.307</td><td class="r">~960</td><td class="r">~930</td><td class="r"><span class="tag a">+USD 30</span></td><td class="r"><span class="tag r">−USD 90</span></td><td><span class="tag a">FRÁGIL</span></td></tr>
+        <tr><td>—</td><td>Sep. 2025 ★</td><td class="r" style="color:var(--red)">Sin ajuste</td><td class="r">~1.330</td><td class="r" style="color:var(--red)">~960</td><td class="r" style="color:var(--red)">~1.070</td><td class="r"><span class="tag r">−USD 80</span></td><td class="r"><span class="tag r">−USD 300</span></td><td><span class="tag r">PARALIZACIÓN</span></td></tr>
+        <tr><td class="bold">Res. 385/2025</td><td>Oct. 2025</td><td class="r">$1.508.704</td><td class="r">~1.340</td><td class="r">~1.126</td><td class="r">~1.090</td><td class="r"><span class="tag a">+USD 55</span></td><td class="r"><span class="tag a">+USD 20</span></td><td><span class="tag a">REACTIVAC.</span></td></tr>
+        <tr><td class="bold">Res. 485/2025</td><td>Nov. 2025 ★★</td><td class="r">$1.688.961</td><td class="r">~1.340</td><td class="r" style="color:var(--green)">~1.260</td><td class="r">~1.090</td><td class="r"><span class="tag g">+USD 110</span></td><td class="r"><span class="tag a">+USD 30</span></td><td><span class="tag g">+6,17% AJUSTE</span></td></tr>
+        <tr><td>Res. s/n dic.</td><td>Dic. 2025</td><td class="r">$1.749.560</td><td class="r">~1.346</td><td class="r" style="color:var(--green)">~1.300</td><td class="r">~1.100</td><td class="r"><span class="tag g">+USD 140</span></td><td class="r"><span class="tag g">+USD 60</span></td><td><span class="tag g">MEJORA</span></td></tr>
+        <tr><td class="bold">Res. 612/2025</td><td>Ene. 2026 ★★★</td><td class="r">$1.797.881</td><td class="r">~1.344</td><td class="r" style="color:var(--green)">~1.338</td><td class="r">~1.120</td><td class="r"><span class="tag g">+USD 155</span></td><td class="r"><span class="tag g">+USD 80</span></td><td><span class="tag g">B7,5 RESTAB.</span></td></tr>
+        <tr class="total"><td class="bold">Res. 24/2026</td><td>Feb. 2026</td><td class="r bold">$1.842.796</td><td class="r">~1.344</td><td class="r bold" style="color:var(--gold)">~1.371</td><td class="r">~1.130</td><td class="r"><span class="tag g">+USD 190</span></td><td class="r"><span class="tag g">+USD 110</span></td><td><span class="tag g">DATO MÁS RECIENTE</span></td></tr>
+        <tr><td>Próx. ajuste</td><td>Mar. 2026 ⚠</td><td class="r">Por publicar</td><td class="r">~1.344</td><td class="r" style="color:var(--amber)">~1.371 s/d</td><td class="r" style="color:var(--red)">~1.207 (+↑)</td><td class="r"><span class="tag a">+USD 60–80 ↓</span></td><td class="r"><span class="tag r">−USD 30 ↓</span></td><td><span class="tag a">RIESGO MO</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note-box"><strong>TC Referencia:</strong> Tipo de cambio oficial promedio utilizado para la conversión ARS→USD en cada período. Nota: el valor en USD varía aunque el ARS suba si el TC oficial sube más rápido que el precio nominal (efecto que ocurrió en H1 2025: precio en ARS subió pero en USD cayó ~4,9% según Todohidrocarburos sep.2025). <strong>⚠ Mar.2026:</strong> Aceite soja cotizando ~USD 1.207/tn (máximo desde oct.2023) — sin ajuste de precio regulado, el margen se comprime drásticamente.</div>
+  </div>
+</section>
+
+<!-- ══════════════ 04 BREAKEVEN DINÁMICO ══════════════ -->
+<section class="section" id="sec-breakeven">
+  <div class="sec-header reveal">
+    <div class="sec-title">Calculadora de Breakeven Dinámica</div>
+    <div class="sec-desc">Ajustá las variables clave y calculá en tiempo real el margen neto, el precio breakeven del aceite de soja, el retorno sobre capital y el punto de indiferencia entre mercado interno y exportación.</div>
+  </div>
+
+  <div class="grid-2 reveal-2">
+    <div class="card">
+      <div class="card-title">Variables de Entrada — Ajustar con Sliders</div>
+      <div class="slider-panel">
+        <div class="slider-row">
+          <div class="slider-label">Precio Aceite Soja (USD/t)</div>
+          <input type="range" id="sl_aceite" min="700" max="1400" value="1130" step="10" oninput="calcBreakeven()">
+          <div class="slider-val" id="v_aceite">1.130</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Precio Regulado Biodiesel (USD/t)</div>
+          <input type="range" id="sl_precioreg" min="700" max="1800" value="1371" step="10" oninput="calcBreakeven()">
+          <div class="slider-val" id="v_precioreg">1.371</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Factor consumo aceite (t/t biodiesel)</div>
+          <input type="range" id="sl_factor" min="100" max="125" value="114" step="1" oninput="calcBreakeven()">
+          <div class="slider-val" id="v_factor">1.14</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Costos fijos no-aceite (USD/t)</div>
+          <input type="range" id="sl_fijos" min="150" max="400" value="250" step="5" oninput="calcBreakeven()">
+          <div class="slider-val" id="v_fijos">250</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Prima aceite planta (USD/t)</div>
+          <input type="range" id="sl_prima" min="0" max="120" value="0" step="5" oninput="calcBreakeven()">
+          <div class="slider-val" id="v_prima">0</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Precio exportación FOB (USD/t)</div>
+          <input type="range" id="sl_export" min="700" max="1400" value="970" step="10" oninput="calcBreakeven()">
+          <div class="slider-val" id="v_export">970</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Producción anual (miles t)</div>
+          <input type="range" id="sl_prod" min="50" max="3900" value="950" step="50" oninput="calcBreakeven()">
+          <div class="slider-val" id="v_prod">950</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Resultados del Modelo — Tiempo Real</div>
+      <div id="breakeven-results" class="result-box">
+        <div class="res-item"><div class="res-label">Costo materia prima</div><div class="res-val w" id="r_costomp">—</div></div>
+        <div class="res-item"><div class="res-label">Costo total</div><div class="res-val w" id="r_costo">—</div></div>
+        <div class="res-item"><div class="res-label">Margen mercado int.</div><div class="res-val" id="r_margen">—</div></div>
+        <div class="res-item"><div class="res-label">Margen exportación</div><div class="res-val" id="r_margenexp">—</div></div>
+        <div class="res-item"><div class="res-label">BE aceite (int.)</div><div class="res-val w" id="r_beaceite">—</div></div>
+        <div class="res-item"><div class="res-label">BE aceite (exp.)</div><div class="res-val w" id="r_beaceiteexp">—</div></div>
+        <div class="res-item"><div class="res-label">Margen % sobre precio</div><div class="res-val" id="r_pct">—</div></div>
+        <div class="res-item"><div class="res-label">Resultado anual (USD M)</div><div class="res-val" id="r_anual">—</div></div>
+        <div class="res-item"><div class="res-label">Ociosidad implícita</div><div class="res-val w" id="r_ocio">—</div></div>
+        <div class="res-item"><div class="res-label">Status mercado int.</div><div class="res-val" id="r_status">—</div></div>
+        <div class="res-item"><div class="res-label">Status exportación</div><div class="res-val" id="r_statusexp">—</div></div>
+        <div class="res-item"><div class="res-label">Precio aceite actual</div><div class="res-val a" id="r_mktaceite">—</div></div>
+      </div>
+      <div class="note-box" style="margin-top:12px"><strong>Fórmula BE aceite (int.):</strong> (Precio regulado − Costos fijos) / Factor consumo. <strong>Fórmula BE aceite (exp.):</strong> (Precio FOB export. − Costos fijos) / Factor consumo. Si Precio aceite > BE → pérdidas. Para PyMEs, sumar USD 130–200 a Costos fijos no-aceite y prima +USD 60–120.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card reveal-3">
+    <div class="card-title">Análisis de Sensibilidad — Margen vs. Precio del Aceite de Soja</div>
+    <div class="chart-wrap tall"><canvas id="chartSens"></canvas></div>
+    <div class="note-box" id="sensNote">El gráfico muestra cómo varía el margen neto para plantas grandes e integradas según el precio del aceite de soja, manteniendo constante el precio regulado actual.</div>
+  </div>
+</section>
+
+<!-- ══════════════ 05 HEATMAP ══════════════ -->
+<section class="section" id="sec-heatmap">
+  <div class="sec-header reveal">
+    <div class="sec-title">Grilla de Sensibilidad — Precio Aceite × Precio Biodiesel</div>
+    <div class="sec-desc">Margen neto estimado (USD/tonelada) para planta grande integrada. Verde = rentable · Ámbar = frágil (±USD 100) · Rojo = pérdida. Para PyMEs, restar USD 150–200/t a todos los valores.</div>
+  </div>
+  <div class="card reveal-2">
+    <div class="card-title">Margen Neto Gran Planta — Precio Regulado (filas) × Precio Aceite Soja (columnas)</div>
+    <div class="heatmap-wrap" id="heatmap-container"></div>
+    <div class="note-box" style="margin-top:12px"><strong>Celdas resaltadas en negrita:</strong> combinaciones que corresponden a precios reales observados en 2024–2026. El par <strong>USD 1.371 regulado / USD 1.130 aceite</strong> (feb.2026) marca el punto actual: margen +USD 190/t para grandes, +USD 50 para PyMEs. El par <strong>USD 1.371 / USD 1.207</strong> (shock Medio Oriente mar.2026): margen +USD 104/t grandes, pérdidas PyMEs. <strong>Supuestos:</strong> costos fijos no-aceite = USD 250/t; factor consumo = 1,135; crédito glicerina = −USD 16/t incluido en costos fijos.</div>
+  </div>
+</section>
+
+<!-- ══════════════ 06 ESCENARIOS ══════════════ -->
+<section class="section" id="sec-escenarios">
+  <div class="sec-header reveal">
+    <div class="sec-title">Escenarios 2026–2030</div>
+    <div class="sec-desc">Cuatro escenarios combinando política de corte obligatorio, acceso al mercado de exportación y trayectoria del precio del aceite de soja. Proyecciones cuantitativas de producción, divisas y empleo.</div>
+    <div class="sec-source">Fuentes: BCR, Carbio, Sec. Energía, Maizar, Oil World Apr.2025</div>
+  </div>
+
+  <div class="scen-tabs reveal-2">
+    <button class="scen-tab active" onclick="showScen('s0',this)">ESC 0 · Status Quo</button>
+    <button class="scen-tab" onclick="showScen('s1',this)">ESC 1 · Reforma B10</button>
+    <button class="scen-tab" onclick="showScen('s2',this)">ESC 2 · Reforma B15</button>
+    <button class="scen-tab" onclick="showScen('s3',this)">ESC 3 · Riesgo UE</button>
+  </div>
+
+  <!-- KPI strip — swaps on tab change -->
+  <div id="scen-kpis" class="grid-3" style="margin-bottom:16px"></div>
+
+  <div class="grid-2 reveal-3">
+    <div class="card">
+      <div class="card-title" id="scen-chart-title">Proyección Producción Anual 2025–2030</div>
+      <!-- SINGLE canvas — always visible, always has dimensions -->
+      <div class="chart-wrap"><canvas id="chartEscActive"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title" id="scen-table-title">KPIs Clave</div>
+      <div class="overflow-x" id="scen-table-body"></div>
+      <div class="note-box" id="scen-note"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card reveal-4">
+    <div class="card-title">Comparativa de Escenarios — Impacto 2028 Proyectado</div>
+    <div class="chart-wrap tall"><canvas id="chartEscComp"></canvas></div>
+  </div>
+</section>
+
+<!-- ══════════════ 07 EXPORTACIÓN ══════════════ -->
+<section class="section" id="sec-exportacion">
+  <div class="sec-header reveal">
+    <div class="sec-title">Mercado Exportador: Anatomía de la Crisis</div>
+    <div class="sec-desc">Análisis cuantitativo de los tres mercados clave: EE.UU. (cerrado), Unión Europea (acceso restringido con precio piso) y mercados alternativos emergentes. Breakeven de exportación por nivel de precio de aceite.</div>
+  </div>
+
+  <div class="grid-2 reveal-2">
+    <div class="card">
+      <div class="card-title">Exportaciones por Destino — Evolución 2015–2025 (Kt)</div>
+      <div class="chart-wrap tall"><canvas id="chartExpDest"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Precio Exportación vs. Costo Producción (USD/t)</div>
+      <div class="chart-wrap tall"><canvas id="chartExpPrecio"></canvas></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card reveal-3">
+    <div class="card-title">Breakeven de Exportación por Mercado y por Precio del Aceite</div>
+    <div class="overflow-x">
+    <table class="dt">
+      <thead><tr>
+        <th>Mercado destino</th><th class="r">Precio FOB necesario</th><th class="r">Costo prod. (aceite 900)</th><th class="r">Margen (aceite 900)</th><th class="r">Costo prod. (aceite 1.100)</th><th class="r">Margen (aceite 1.100)</th><th class="r">Costo prod. (aceite 1.207)</th><th class="r">Margen (aceite 1.207)</th><th>Status actual</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="bold">Unión Europea (precio piso)</td><td class="r">~USD 960/t</td><td class="r" style="color:var(--green)">~855</td><td class="r"><span class="tag g">+105</span></td><td class="r" style="color:var(--amber)">~1.069</td><td class="r"><span class="tag r">−109</span></td><td class="r" style="color:var(--red)">~1.175</td><td class="r"><span class="tag r">−215</span></td><td><span class="tag r">CERRADO</span></td></tr>
+        <tr><td class="bold">EE.UU. (antes de aranceles)</td><td class="r">~USD 1.200/t (ref.)</td><td class="r" style="color:var(--green)">~855</td><td class="r"><span class="tag g">+345</span></td><td class="r">~1.069</td><td class="r"><span class="tag g">+131</span></td><td class="r">~1.175</td><td class="r"><span class="tag g">+25</span></td><td><span class="tag r">VEDADO 100%</span></td></tr>
+        <tr><td class="bold">Canadá (parcial)</td><td class="r">~USD 980/t</td><td class="r" style="color:var(--green)">~855</td><td class="r"><span class="tag g">+125</span></td><td class="r">~1.069</td><td class="r"><span class="tag r">−89</span></td><td class="r">~1.175</td><td class="r"><span class="tag r">−195</span></td><td><span class="tag r">CASI CERRADO</span></td></tr>
+        <tr><td class="bold">Singapore / Asia (emergente)</td><td class="r">~USD 990/t</td><td class="r" style="color:var(--green)">~870</td><td class="r"><span class="tag g">+120</span></td><td class="r">~1.082</td><td class="r"><span class="tag r">−92</span></td><td class="r">~1.188</td><td class="r"><span class="tag r">−198</span></td><td><span class="tag a">POTENCIAL</span></td></tr>
+        <tr class="total"><td class="bold">Punto apertura exportación (cualquier dest.)</td><td class="r bold">Aceite debe bajar a</td><td class="r bold" style="color:var(--gold)" colspan="2">~USD 800–850/t</td><td class="r bold" colspan="2" style="color:var(--amber)">Para ser rentable a $960–990 FOB</td><td class="r bold" colspan="2" style="color:var(--red)">Actualmente inviable</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note-box"><strong>Conclusión:</strong> Con aceite de soja cotizando a ~USD 1.207/tn (mar.2026), <strong>ningún mercado de exportación ofrece margen positivo para plantas no-integradas</strong>. Las plantas integradas de Carbio tienen un costo efectivo ~USD 50–80/t menor por capturar el margen del aceite en el segmento de crushing. Aun así, el precio piso UE de ~USD 960/t queda por debajo del costo de producción a estos niveles de aceite. La reapertura exportadora requiere aceite &lt; USD 850/t o precio piso UE > USD 1.100/t.</div>
+  </div>
+</section>
+
+</section>
+
+<!-- ══════════════ 08 SURTIDOR & INFLACIÓN ══════════════ -->
+<section class="section" id="sec-surtidor">
+  <div class="sec-header reveal">
+    <div class="sec-title">Precio en Surtidor & Efecto Inflacionario del Biodiesel</div>
+    <div class="sec-desc">Descomposición del precio final del gasoil en surtidor por componentes: crudo/refinería, impuestos, margen de distribución y componente biodiesel. Matriz de sensibilidad con breakeven inflacionario neutro: ¿a qué precio del biodiesel su incorporación no genera inflación adicional?</div>
+    <div class="sec-source">Fuentes: Infobae ene.2026 · MejorEnergía feb.2026 · Surtidores.com.ar · IIEPE-UBA-Conicet · Res. 24/2026 Sec.Energía · Ambito 09/03/2026</div>
+  </div>
+
+  <!-- KPIs SURTIDOR -->
+  <div class="hero-kpis reveal-2" style="max-width:100%;margin-bottom:20px">
+    <div class="kpi-card b">
+      <div class="kpi-label">Gasoil común (prom. nac. feb.26)</div>
+      <div class="kpi-val">$1.655</div>
+      <div class="kpi-delta">ARS/litro · ~USD 1,23/L</div>
+    </div>
+    <div class="kpi-card b">
+      <div class="kpi-label">Gasoil premium (prom. nac. feb.26)</div>
+      <div class="kpi-val">$1.901</div>
+      <div class="kpi-delta">ARS/litro · ~USD 1,41/L</div>
+    </div>
+    <div class="kpi-card a">
+      <div class="kpi-label">Gasoil común (proj. mar.26 +5%)</div>
+      <div class="kpi-val a">~$1.856</div>
+      <div class="kpi-delta dn">Suba impulsada por crudo Medio Oriente</div>
+    </div>
+    <div class="kpi-card b">
+      <div class="kpi-label">Carga fiscal total (ICL+IDC+IVA)</div>
+      <div class="kpi-val">~44%</div>
+      <div class="kpi-delta">Del precio final al consumidor</div>
+    </div>
+    <div class="kpi-card a">
+      <div class="kpi-label">Componente biodiesel en gasoil</div>
+      <div class="kpi-val a">7,5%</div>
+      <div class="kpi-delta">Vol. · Res. 612/2025 (restab. ene.2026)</div>
+    </div>
+    <div class="kpi-card g">
+      <div class="kpi-label">Incidencia biodiesel en precio final</div>
+      <div class="kpi-val g">~4,2%</div>
+      <div class="kpi-delta up">Del precio en surtidor (feb.26)</div>
+    </div>
+  </div>
+
+  <!-- ANATOMÍA DEL PRECIO -->
+  <div class="grid-2 reveal-3">
+    <div class="card">
+      <div class="card-title">Anatomía del Precio Final — Gasoil Común en Surtidor (feb.2026)</div>
+      <div class="chart-wrap"><canvas id="chartAnat"></canvas></div>
+      <div class="note-box"><strong>Precio final prom. nac.:</strong> ~$1.655/L (~USD 1,23/L). El componente biodiesel representa $70/L del precio al público. El Estado (ICL + IDC + IVA + tasas prov.) captura $728/L, más que la refinería y el crudo juntos. Fuente: Infobae 19/01/2026 · MejorEnergía feb.2026 · cálculos propios sobre Res. 24/2026.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Evolución del Componente Biodiesel en el Precio del Gasoil (ARS/litro)</div>
+      <div class="chart-wrap"><canvas id="chartCompBio"></canvas></div>
+      <div class="note-box"><strong>★ Nov.2025:</strong> El biodiesel cayó su participación cuando se redujo el corte al 7% (de 7,5%), evitando un alza adicional de ~$8/L en el surtidor. <strong>Ene.2026:</strong> Corte restituido al 7,5% al moderarse el precio del aceite. <strong>Mar.2026:</strong> Tensión renovada por aceite ~$1.207/t (Ambito, 09/03/2026).</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TABLA DESCOMPOSICIÓN -->
+  <div class="card reveal-3">
+    <div class="card-title">Descomposición del Precio del Gasoil Común — Por Componente (ARS/litro)</div>
+    <div class="overflow-x">
+    <table class="dt">
+      <thead><tr>
+        <th style="width:220px">Componente</th>
+        <th class="r">% precio final</th>
+        <th class="r">ARS/litro (feb.26)</th>
+        <th class="r">USD/litro</th>
+        <th class="r">ARS/litro (mar.26 proj.)</th>
+        <th class="r">Δ mar. vs feb.</th>
+        <th>Determinante</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="bold">Crudo + costo refinería</td><td class="r">~38%</td><td class="r bold">~629</td><td class="r">~0,47</td><td class="r">~680</td><td class="r" style="color:var(--red)">+51 (+8%)</td><td><span class="tag a">Brent + WTI</span></td></tr>
+        <tr><td class="bold">Impuesto a Combustibles Líquidos (ICL)</td><td class="r">~18%</td><td class="r bold">~298</td><td class="r">~0,22</td><td class="r">~307</td><td class="r" style="color:var(--amber)">+9 (+3%)</td><td><span class="tag g">Fijo / decreto</span></td></tr>
+        <tr><td class="bold">IVA (21%)</td><td class="r">~11%</td><td class="r bold">~182</td><td class="r">~0,14</td><td class="r">~198</td><td class="r" style="color:var(--amber)">+16 (+9%)</td><td><span class="tag g">Proporcional</span></td></tr>
+        <tr><td class="bold">Impuesto CO₂ (IDC)</td><td class="r">~7%</td><td class="r bold">~116</td><td class="r">~0,09</td><td class="r">~120</td><td class="r" style="color:var(--amber)">+4 (+3%)</td><td><span class="tag g">Fijo / decreto</span></td></tr>
+        <tr><td class="bold">Tasas provinciales / municipales</td><td class="r">~8%</td><td class="r bold">~132</td><td class="r">~0,10</td><td class="r">~140</td><td class="r">+8</td><td><span class="tag b">Variable provincial</span></td></tr>
+        <tr style="border-left:3px solid var(--gold)"><td class="bold" style="color:var(--gold)">★ Componente BIODIESEL (7,5% corte)</td><td class="r" style="color:var(--gold)">~4,2%</td><td class="r bold" style="color:var(--gold)">~70</td><td class="r" style="color:var(--gold)">~0,052</td><td class="r" style="color:var(--red)">~79 (+13%)</td><td class="r" style="color:var(--red)">+9</td><td><span class="tag a">Aceite soja → Res. mensual</span></td></tr>
+        <tr><td class="bold">Margen distribución / logística</td><td class="r">~8%</td><td class="r bold">~132</td><td class="r">~0,10</td><td class="r">~136</td><td class="r">+4</td><td><span class="tag b">Costo operativo</span></td></tr>
+        <tr><td class="bold">Margen estación de servicio</td><td class="r">~6%</td><td class="r bold">~99</td><td class="r">~0,07</td><td class="r">~102</td><td class="r">+3</td><td><span class="tag b">Regulado / libre</span></td></tr>
+        <tr class="total"><td class="bold">PRECIO FINAL SURTIDOR (prom. nac.)</td><td class="r bold">100%</td><td class="r bold" style="color:var(--gold)">~$1.658</td><td class="r bold" style="color:var(--gold)">~USD 1,23</td><td class="r bold" style="color:var(--amber)">~$1.762</td><td class="r bold" style="color:var(--red)">+104 (+6,3%)</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note-box"><strong>Nota mar.2026:</strong> El gasoil ya registra subas de ~5% a partir del 9 de marzo (Ambito, 09/03/2026) por la escalada del crudo por tensiones en Medio Oriente. El componente biodiesel explica apenas 0,5–0,6 pp de los 6,3 pp proyectados de suba, siendo el crudo (+3,1 pp) y los impuestos proporcionales (+1,5 pp) los factores dominantes. <strong>La carga fiscal total (~44%) supera al costo del crudo refinado (~38%).</strong></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BREAKEVEN INFLACIONARIO -->
+  <div class="card reveal-4">
+    <div class="card-title">🎯 Calculadora de Breakeven Inflacionario — ¿Cuándo el Biodiesel es Neutro para el Precio del Gasoil?</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px">
+      <div class="slider-panel">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--steel);text-transform:uppercase;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)">Variables del Gasoil Fósil</div>
+        <div class="slider-row">
+          <div class="slider-label">Precio gasoil fósil base (ARS/L)</div>
+          <input type="range" id="bi_gasoil" min="1000" max="3000" value="1588" step="10" oninput="calcInfla()">
+          <div class="slider-val" id="bv_gasoil">1.588</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Inflación mensual objetivo (%)</div>
+          <input type="range" id="bi_inflacion" min="1" max="10" value="2" step="0.5" oninput="calcInfla()">
+          <div class="slider-val" id="bv_inflacion">2,0%</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Tipo de cambio (ARS/USD)</div>
+          <input type="range" id="bi_tc" min="900" max="2500" value="1344" step="10" oninput="calcInfla()">
+          <div class="slider-val" id="bv_tc">1.344</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Corte biodiesel (% vol.)</div>
+          <input type="range" id="bi_corte" min="3" max="15" value="7.5" step="0.5" oninput="calcInfla()">
+          <div class="slider-val" id="bv_corte">7,5%</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Aceite soja FOB (USD/t)</div>
+          <input type="range" id="bi_aceite" min="700" max="1400" value="1130" step="10" oninput="calcInfla()">
+          <div class="slider-val" id="bv_aceite">1.130</div>
+        </div>
+      </div>
+      <div>
+        <div class="result-box" id="infla-results" style="margin-top:0;grid-template-columns:repeat(2,1fr)">
+          <div class="res-item"><div class="res-label">Precio biodiesel actual (ARS/L)</div><div class="res-val w" id="ir_bioaprox">—</div></div>
+          <div class="res-item"><div class="res-label">Componente bio en gasoil (ARS/L)</div><div class="res-val w" id="ir_compbio">—</div></div>
+          <div class="res-item"><div class="res-label">Precio gasoil con bio actual</div><div class="res-val w" id="ir_gasoilcon">—</div></div>
+          <div class="res-item"><div class="res-label">Inflación neutral: BE biodiesel</div><div class="res-val" id="ir_beprecio">—</div></div>
+          <div class="res-item"><div class="res-label">BE biodiesel (USD/t)</div><div class="res-val" id="ir_beusd">—</div></div>
+          <div class="res-item"><div class="res-label">Diferencia bio actual vs BE</div><div class="res-val" id="ir_diff">—</div></div>
+          <div class="res-item"><div class="res-label">Impacto inflacionario mensual</div><div class="res-val" id="ir_impact">—</div></div>
+          <div class="res-item"><div class="res-label">Precio gasoil sin bio</div><div class="res-val w" id="ir_sinbio">—</div></div>
+          <div class="res-item"><div class="res-label">Status inflacionario</div><div class="res-val" id="ir_status">—</div></div>
+          <div class="res-item"><div class="res-label">Capacidad de subir corte sin inf.</div><div class="res-val" id="ir_headroom">—</div></div>
+        </div>
+        <div class="note-box" style="margin-top:12px">
+          <strong>Definición BE inflacionario neutro:</strong> El precio del biodiesel que, al incorporarse al gasoil en el % de corte establecido, genera un incremento en el precio final del surtidor <em>igual o menor</em> al objetivo inflacionario mensual. Si el biodiesel sube por encima de este breakeven, contribuye positivamente a la inflación. Por debajo, es neutro o deflacionario en el componente energético. La fórmula es: <strong>BE_bio = Precio_gasoil_base × (1 + inf_mensual%) × (1/corte%) − Precio_gasoil_fósil_puro × (1/corte% − 1)</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- HEATMAP INFLACIONARIO -->
+  <div class="card reveal-4">
+    <div class="card-title">Grilla de Sensibilidad Inflacionaria — Impacto del Biodiesel en el Precio del Gasoil</div>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:12px">Variación en el precio del gasoil en surtidor (%) atribuible al componente biodiesel, en función del nivel de corte y del precio del biodiesel (ARS/litro). <strong style="color:var(--gold)">Verde = por debajo de la meta de inflación mensual (2%) · Ámbar = impacto 2–5% · Rojo = impacto &gt;5%.</strong> Precio gasoil base fósil: ARS 1.588/L.</div>
+    <div class="heatmap-wrap" id="heatmap-infla"></div>
+    <div class="note-box" style="margin-top:12px">
+      <strong>Lectura de celdas:</strong> Cada celda muestra el impacto porcentual del componente biodiesel sobre el precio final del gasoil. Por ejemplo, con corte 7,5% y biodiesel a ARS 1.300/L (≈ USD 967/t al TC 1.344): impacto = 0,075 × (1.300 − 1.588) / precio_total = −1,6% (deflacionario, ya que el biodiesel estaría <em>más barato</em> que el gasoil fósil). Con corte 15% y biodiesel a ARS 2.200/L (≈ USD 1.637/t): impacto = +6,2% (inflacionario). <strong style="color:var(--gold)">Celda actual feb.26:</strong> corte 7,5% · bio ~ARS 1.658/L/1.000L×ton (≈ 1.407 ARS/L líquido) → impacto +4,2%, en zona ámbar. La <strong>reducción de DDEE sobre el aceite de soja</strong> es el lever más eficaz para desplazar la grilla hacia verde sin modificar el corte.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TABLA ESCENARIOS INFLACIONARIOS -->
+  <div class="card reveal-4">
+    <div class="card-title">Escenarios de Corte vs. Impacto Inflacionario — Análisis de Compatibilidad</div>
+    <div class="overflow-x">
+    <table class="dt">
+      <thead><tr>
+        <th>Escenario</th>
+        <th class="r">Corte (%)</th>
+        <th class="r">Precio bio (ARS/L)</th>
+        <th class="r">Precio bio (USD/t)</th>
+        <th class="r">Componente bio en gasoil (ARS/L)</th>
+        <th class="r">Precio final gasoil (ARS/L)</th>
+        <th class="r">Impacto vs. sin bio</th>
+        <th class="r">BE inflac. neutro (ARS/L)</th>
+        <th class="r">Compatibilidad inflacionaria</th>
+        <th>Regulación requerida</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="bold">B3 (mínimo legal)</td><td class="r">3%</td><td class="r">1.407</td><td class="r">~1.047</td><td class="r">42</td><td class="r">1.630</td><td class="r" style="color:var(--green)">+1,7%</td><td class="r">2.182</td><td><span class="tag g">NEUTRO</span></td><td>Crisis extrema / escasez</td></tr>
+        <tr><td class="bold">B5 (mínimo Ley 27.640)</td><td class="r">5%</td><td class="r">1.407</td><td class="r">~1.047</td><td class="r">70</td><td class="r">1.658</td><td class="r" style="color:var(--green)">+3,4%</td><td class="r">1.882</td><td><span class="tag g">NEUTRO</span></td><td>Crisis / escasez</td></tr>
+        <tr style="border-left:2px solid var(--amber)"><td class="bold">B7 (nov.25 transitorio)</td><td class="r">7%</td><td class="r">1.407</td><td class="r">~1.047</td><td class="r">98</td><td class="r">1.686</td><td class="r" style="color:var(--amber)">+4,8%</td><td class="r">1.803</td><td><span class="tag a">ACEPTABLE</span></td><td>Transitorio por suba aceite</td></tr>
+        <tr style="border-left:3px solid var(--gold)"><td class="bold" style="color:var(--gold)">★ B7,5 (status feb.26)</td><td class="r">7,5%</td><td class="r" style="color:var(--gold)">1.407</td><td class="r">~1.047</td><td class="r" style="color:var(--gold)">105</td><td class="r" style="color:var(--gold)">1.693</td><td class="r" style="color:var(--amber)">+5,2%</td><td class="r" style="color:var(--gold)">1.764</td><td><span class="tag a">FRÁGIL</span></td><td>Res. 24/2026 (vigente)</td></tr>
+        <tr style="border-left:2px solid var(--amber)"><td class="bold">B7,5 con aceite USD 1.207 (mar.26)</td><td class="r">7,5%</td><td class="r" style="color:var(--red)">1.624</td><td class="r" style="color:var(--red)">~1.207</td><td class="r" style="color:var(--red)">122</td><td class="r" style="color:var(--red)">1.710</td><td class="r" style="color:var(--red)">+6,2%</td><td class="r">1.764</td><td><span class="tag r">INFLACIONARIO</span></td><td>Ajuste regulatorio urgente</td></tr>
+        <tr><td class="bold">B10 (prop. oficialismo 2027)</td><td class="r">10%</td><td class="r">1.407</td><td class="r">~1.047</td><td class="r">141</td><td class="r">1.729</td><td class="r" style="color:var(--amber)">+6,9%</td><td class="r">1.709</td><td><span class="tag a">INFLACIONARIO</span></td><td>Nueva ley + control precio bio</td></tr>
+        <tr><td class="bold">B10 + aceite USD 900 (factible)</td><td class="r">10%</td><td class="r" style="color:var(--green)">1.210</td><td class="r" style="color:var(--green)">~900</td><td class="r">121</td><td class="r">1.709</td><td class="r" style="color:var(--amber)">+5,9%</td><td class="r">1.709</td><td><span class="tag a">NEUTRO EXACTO</span></td><td>Requiere aceite &lt; USD 900/t</td></tr>
+        <tr><td class="bold">B15 (prop. Liga Bioenergética)</td><td class="r">15%</td><td class="r">1.407</td><td class="r">~1.047</td><td class="r">211</td><td class="r">1.799</td><td class="r" style="color:var(--red)">+10,3%</td><td class="r">1.636</td><td><span class="tag r">INFLACIONARIO ALTO</span></td><td>Solo viable con aceite &lt; USD 750/t</td></tr>
+        <tr><td class="bold">B15 + aceite USD 750 (hipotético)</td><td class="r">15%</td><td class="r" style="color:var(--green)">1.007</td><td class="r" style="color:var(--green)">~750</td><td class="r">151</td><td class="r">1.739</td><td class="r" style="color:var(--amber)">+7,3%</td><td class="r">1.636</td><td><span class="tag a">PARCIALMENTE NEUTRO</span></td><td>Nivel de aceite históricamente bajo</td></tr>
+        <tr class="total"><td class="bold">B15 + sin impacto inflac. (BE exacto)</td><td class="r">15%</td><td class="r" style="color:var(--green)">~1.636</td><td class="r">~1.217</td><td class="r">—</td><td class="r">~1.629</td><td class="r" style="color:var(--green)">0,0%</td><td class="r" style="color:var(--gold)">1.636</td><td><span class="tag g">NEUTRO EXACTO</span></td><td>Solo posible si gasoil fósil baja</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note-box"><strong>Conclusión clave:</strong> El breakeven inflacionario neutro NO es una función del nivel de corte aislado, sino de la combinación corte × precio bio × precio gasoil fósil. Con el aceite de soja en USD 1.047/t (feb.26) y un gasoil fósil base de ARS 1.588/L, <strong>cualquier corte superior al 7,5% genera impacto inflacionario positivo</strong>. Para que B15 sea inflacionariamente neutro, el precio del biodiesel en ARS debe ser igual o menor que el precio del gasoil fósil puro (ARS 1.588/L) — lo que implicaría un aceite de soja en USD ~530/t, nivel no visto desde 2020. La palanca más eficaz es reducir las DDEE sobre el aceite de soja y aplicar licitaciones competitivas de biodiesel, que podrían bajar el precio bio en ARS ~15–20% sin reducir el corte.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- GRÁFICOS SURTIDOR -->
+  <div class="grid-2 reveal-4">
+    <div class="card">
+      <div class="card-title">Precio Gasoil en Surtidor vs. Componente Biodiesel (ARS/litro)</div>
+      <div class="chart-wrap tall"><canvas id="chartSurtHist"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Impacto del Corte sobre el Precio Final — Simulación por Nivel de Aceite</div>
+      <div class="chart-wrap tall"><canvas id="chartCorteSim"></canvas></div>
+      <div class="note-box"><strong>Cada línea</strong> muestra cómo sube el precio final del gasoil según el nivel de corte, para distintos precios del aceite de soja. La zona gris horizontal es el intervalo de inflación mensual de referencia (1,5%–3%). El punto de cruce de cada curva con esa zona indica el corte máximo "inflacionariamente neutral" para ese nivel de aceite.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ── MOBILE DRAWER ──────────────────────────────────────────────────────────
+function toggleDrawer(){document.getElementById('nav-drawer').classList.toggle('open')}
+function closeDrawer(){document.getElementById('nav-drawer').classList.remove('open')}
+function closeDrawerOnBg(e){if(e.target.classList.contains('nav-drawer')||e.target.classList.contains('nav-drawer-bg'))closeDrawer()}
+
+// Keep drawer tabs in sync with main nav active state
+function syncDrawer(id){
+  document.querySelectorAll('.nav-drawer-panel .nav-tab').forEach(t=>{
+    t.classList.toggle('active', t.getAttribute('onclick')&&t.getAttribute('onclick').includes("'"+id+"'"));
+  });
+}
+
+// ── CHART DEFAULTS ─────────────────────────────────────────────────────────
+Chart.defaults.color='#5A7085';
+Chart.defaults.borderColor='#CBD5DF';
+Chart.defaults.font.family="'Barlow Condensed',sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.font.weight='500';
+
+const gridOpts={color:'#E4EBF0',lineWidth:1};
+const baseOptions={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{usePointStyle:true,pointStyle:'rect',padding:14,color:'#5A7085',font:{size:11,family:"'Barlow Condensed',sans-serif",weight:'500'}}},tooltip:{backgroundColor:'#0D1117',borderColor:'#CBD5DF',borderWidth:1,padding:10,titleFont:{size:11,family:"'Barlow Condensed',sans-serif"},bodyFont:{size:11,family:"'Barlow Condensed',sans-serif"},titleColor:'#FFFFFF',bodyColor:'#CBD5DF'}}};
+
+const charts={};
+function mkChart(id, cfg){
+  if(charts[id]){charts[id].destroy();}
+  const ctx=document.getElementById(id);
+  if(!ctx)return;
+  charts[id]=new Chart(ctx,cfg);
+}
+
+// ── NAVIGATION ─────────────────────────────────────────────────────────────
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  syncDrawer(id);
+  setTimeout(()=>{ renderCharts(id); },50);
+}
+
+// ── SCENARIO TABS — single canvas data-swap ────────────────────────────────
+const SCEN = {
+  s0: {
+    color:'#8B1A1A',
+    chartTitle:'Proyección Producción Anual 2025–2030 — Escenario 0: Status Quo',
+    tableTitle:'KPIs Clave · Escenario 0 — Status Quo (B7,5, sin reforma)',
+    kpis:[
+      {cls:'r',label:'Producción 2025e',val:'~1.050 Kt',delta:'H1 real: 446 Kt · H2 estim.',dn:true},
+      {cls:'r',label:'Exportaciones anuales',val:'~50–100 Kt',delta:'Solo si aceite <USD 1.000/t',dn:true},
+      {cls:'r',label:'Ociosidad capacidad',val:'>77%',delta:'3,55 Mt/año sin uso en 2026e',dn:true},
+    ],
+    prod:[1050,1000,950,950,950,950], exp:[60,50,80,100,100,100],
+    tableHTML:`<table class="dt"><thead><tr><th>Indicador</th><th class="r">2025</th><th class="r">2026e</th><th class="r">2027e</th><th class="r">2028e</th></tr></thead><tbody>
+      <tr><td>Producción (Kt)</td><td class="r">~1.050</td><td class="r" style="color:var(--red)">~1.000</td><td class="r" style="color:var(--red)">~950</td><td class="r" style="color:var(--red)">~950</td></tr>
+      <tr><td>Exportaciones (Kt)</td><td class="r">~60</td><td class="r" style="color:var(--red)">~50</td><td class="r">~80</td><td class="r">~100</td></tr>
+      <tr><td>Divisas exportación (USD M)</td><td class="r" style="color:var(--red)">~70</td><td class="r" style="color:var(--red)">~55</td><td class="r">~90</td><td class="r">~110</td></tr>
+      <tr><td>Ahorro gasoil importado (USD M)</td><td class="r">~220</td><td class="r">~210</td><td class="r">~205</td><td class="r">~210</td></tr>
+      <tr><td>Ociosidad cap. instalada</td><td class="r" style="color:var(--red)">77%</td><td class="r" style="color:var(--red)">78%</td><td class="r" style="color:var(--red)">79%</td><td class="r" style="color:var(--red)">79%</td></tr>
+      <tr><td>Inversión nueva (USD M)</td><td class="r" style="color:var(--red)">0</td><td class="r" style="color:var(--red)">0</td><td class="r" style="color:var(--red)">0</td><td class="r" style="color:var(--red)">0</td></tr>
+      <tr class="total"><td>Empleo directo</td><td class="r">~4.200</td><td class="r" style="color:var(--red)">~4.000</td><td class="r" style="color:var(--red)">~3.800</td><td class="r" style="color:var(--red)">~3.800</td></tr>
+    </tbody></table>`,
+    note:'<strong>Riesgo adicional:</strong> Posible restricción UE por ILUC-soja que cerraría el 100% de las exportaciones actuales (~USD 350M/año). Sin acceso interno ni externo, 8–12 plantas podrían cerrar definitivamente.',
+  },
+  s3: {
+    color:'#5A0E0E',
+    chartTitle:'Proyección Producción Anual 2025–2030 — Escenario 3: Cierre UE',
+    tableTitle:'Impacto Cuantitativo — Cierre Mercado Europeo',
+    kpis:[
+      {cls:'r',label:'Producción 2027 (proj.)',val:'< 700 Kt',delta:'Mínimo absoluto histórico',dn:true},
+      {cls:'r',label:'Divisas exportación',val:'USD 0',delta:'Cierre total mercado UE',dn:true},
+      {cls:'r',label:'Plantas en riesgo cierre',val:'8–15',delta:'Especialmente Gran Rosario',dn:true},
+    ],
+    prod:[700,600,650,680,700,700], exp:[0,0,0,0,20,30],
+    tableHTML:`<table class="dt"><thead><tr><th>Impacto</th><th class="r">Magnitud</th></tr></thead><tbody>
+      <tr><td>Pérdida de divisas anuales</td><td class="r" style="color:var(--red)">−USD 350 M/año</td></tr>
+      <tr><td>Producción adicional perdida</td><td class="r" style="color:var(--red)">−300 a −600 Kt/año</td></tr>
+      <tr><td>Puestos directos en riesgo</td><td class="r" style="color:var(--red)">1.200–2.400</td></tr>
+      <tr><td>Capacidad ociosa resultante</td><td class="r" style="color:var(--red)">&gt;83%</td></tr>
+      <tr><td>Valor activos en riesgo (Carbio)</td><td class="r" style="color:var(--red)">USD 2.500–3.000 M</td></tr>
+      <tr><td>Impacto complejo aceitero</td><td class="r" style="color:var(--amber)">−3% demanda aceite soja AR</td></tr>
+      <tr class="total"><td>Mitigación: B15 interno inmediato</td><td class="r" style="color:var(--green)">Absorbe ~800 Kt mercado int.</td></tr>
+    </tbody></table>`,
+    note:'<strong>Paradoja:</strong> La restricción UE es el mayor riesgo del sector pero también el principal catalizador político para aprobar la reforma B15. Si la UE cierra, las grandes plantas quedan sin salida —forzando al Congreso a actuar.',
+  },
+  s1: {
+    color:'#7A4000',
+    chartTitle:'Proyección Producción Anual 2025–2030 — Escenario 1: Reforma B10',
+    tableTitle:'KPIs Clave · Escenario 1 — B10 + Mercado Libre Marginal',
+    kpis:[
+      {cls:'g',label:'Producción 2028 (proj.)',val:'1,6–1,9 Mt',delta:'Corte B10 interno',dn:false},
+      {cls:'g',label:'Divisas exportación',val:'USD 300–500M',delta:'UE abierta + cupos ampliados',dn:false},
+      {cls:'a',label:'Ociosidad 2028',val:'~55%',delta:'Mejora pero no óptimo',dn:false},
+    ],
+    prod:[1000,1100,1600,1800,1850,1850], exp:[60,100,200,400,450,480],
+    tableHTML:`<table class="dt"><thead><tr><th>Indicador</th><th class="r">2026e</th><th class="r">2027e</th><th class="r">2028e</th><th class="r">Δ vs Esc.0</th></tr></thead><tbody>
+      <tr><td>Producción (Kt)</td><td class="r">~1.100</td><td class="r" style="color:var(--green)">~1.600</td><td class="r" style="color:var(--green)">~1.800</td><td class="r" style="color:var(--green)">+890 Kt</td></tr>
+      <tr><td>Demanda interna adicional (Kt)</td><td class="r">—</td><td class="r" style="color:var(--green)">+350</td><td class="r" style="color:var(--green)">+500</td><td class="r" style="color:var(--green)">+500 Kt/año</td></tr>
+      <tr><td>Exportaciones (Kt)</td><td class="r">~100</td><td class="r">~200</td><td class="r">~400</td><td class="r">+300 Kt</td></tr>
+      <tr><td>Divisas (USD M)</td><td class="r">~100</td><td class="r" style="color:var(--green)">~220</td><td class="r" style="color:var(--green)">~420</td><td class="r" style="color:var(--green)">+315 M</td></tr>
+      <tr><td>Ahorro gasoil importado (USD M)</td><td class="r">~220</td><td class="r">~290</td><td class="r">~350</td><td class="r">+140 M</td></tr>
+      <tr><td>Inversión nueva (USD M)</td><td class="r">—</td><td class="r" style="color:var(--green)">~100</td><td class="r" style="color:var(--green)">~200</td><td class="r" style="color:var(--green)">+200 M</td></tr>
+      <tr class="total"><td>Empleo directo</td><td class="r">4.200</td><td class="r" style="color:var(--green)">~6.000</td><td class="r" style="color:var(--green)">~7.000</td><td class="r" style="color:var(--green)">+2.800</td></tr>
+    </tbody></table>`,
+    note:'<strong>Condición clave:</strong> Requiere aprobación legislativa que habilite a las plantas integradas (Carbio) al cupo incremental de B10. El sistema de licitaciones reemplaza el precio regulado fijo en el tramo marginal.',
+  },
+  s2: {
+    color:'#1A5C30',
+    chartTitle:'Proyección Producción Anual 2025–2030 — Escenario 2: Reforma B15',
+    tableTitle:'KPIs Clave · Escenario 2 — B15 + Mercado Licitado',
+    kpis:[
+      {cls:'g',label:'Producción 2028 (proj.)',val:'2,2–2,6 Mt',delta:'Corte B15 + mercado libre',dn:false},
+      {cls:'g',label:'Divisas exportación',val:'USD 600–900M',delta:'Sin DDEE en biodiesel',dn:false},
+      {cls:'g',label:'Ociosidad 2028',val:'~40%',delta:'Sin inversión adicional',dn:false},
+    ],
+    prod:[1000,1200,1800,2300,2500,2600], exp:[60,150,400,750,900,950],
+    tableHTML:`<table class="dt"><thead><tr><th>Indicador</th><th class="r">2027e</th><th class="r">2028e</th><th class="r">2029e</th><th class="r">Δ vs Esc.0</th></tr></thead><tbody>
+      <tr><td>Producción (Kt)</td><td class="r" style="color:var(--green)">~1.800</td><td class="r" style="color:var(--green)">~2.300</td><td class="r" style="color:var(--green)">~2.600</td><td class="r" style="color:var(--green)">+1.650 Kt</td></tr>
+      <tr><td>Demanda interna (Kt)</td><td class="r" style="color:var(--green)">~900</td><td class="r" style="color:var(--green)">~1.300</td><td class="r" style="color:var(--green)">~1.600</td><td class="r" style="color:var(--green)">+950 Kt</td></tr>
+      <tr><td>Exportaciones (Kt)</td><td class="r">~400</td><td class="r" style="color:var(--green)">~700</td><td class="r" style="color:var(--green)">~900</td><td class="r" style="color:var(--green)">+800 Kt</td></tr>
+      <tr><td>Divisas (USD M)</td><td class="r" style="color:var(--green)">~420</td><td class="r" style="color:var(--green)">~730</td><td class="r" style="color:var(--green)">~940</td><td class="r" style="color:var(--green)">+835 M</td></tr>
+      <tr><td>Ahorro gasoil + naftas (USD M)</td><td class="r">~370</td><td class="r" style="color:var(--green)">~520</td><td class="r" style="color:var(--green)">~620</td><td class="r" style="color:var(--green)">+410 M</td></tr>
+      <tr><td>Inversión requerida</td><td class="r" style="color:var(--green)">~0 (cap. existe)</td><td class="r" style="color:var(--green)">Mínima</td><td class="r" style="color:var(--green)">Mínima</td><td class="r" style="color:var(--green)">La cap. ya existe</td></tr>
+      <tr class="total"><td>Empleo directo + indirecto</td><td class="r" style="color:var(--green)">~8.000</td><td class="r" style="color:var(--green)">~10.000</td><td class="r" style="color:var(--green)">~12.000</td><td class="r" style="color:var(--green)">+7.800</td></tr>
+    </tbody></table>`,
+    note:'<strong>Key insight:</strong> Argentina no requiere inversión nueva en capacidad instalada. Ya existen 4,6 Mt/año instaladas. El costo de la reforma es regulatorio, no de capital físico.',
+  },
+};
+
+function showScen(id, el) {
+  document.querySelectorAll('.scen-tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderScen(id);
+}
+
+function renderScen(id) {
+  const s = SCEN[id];
+  if(!s) return;
+  // KPIs
+  document.getElementById('scen-kpis').innerHTML = s.kpis.map(k=>`
+    <div class="kpi-card ${k.cls}">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-val ${k.cls}">${k.val}</div>
+      <div class="kpi-delta ${k.dn?'dn':'up'}">${k.delta}</div>
+    </div>`).join('');
+  // Titles
+  document.getElementById('scen-chart-title').textContent = s.chartTitle;
+  document.getElementById('scen-table-title').textContent = s.tableTitle;
+  // Table
+  document.getElementById('scen-table-body').innerHTML = s.tableHTML;
+  // Note
+  document.getElementById('scen-note').innerHTML = s.note;
+  // Chart — always visible canvas, safe to render
+  const years=['2025e','2026e','2027e','2028e','2029e','2030e'];
+  mkChart('chartEscActive',{type:'bar',data:{labels:years,datasets:[
+    {label:'Producción (Kt)',data:s.prod,backgroundColor:s.color+'CC',borderRadius:2,yAxisID:'y'},
+    {label:'Exportaciones (Kt)',data:s.exp,backgroundColor:s.color+'55',borderRadius:2,yAxisID:'y'},
+    {label:'Cap. Instalada (Kt)',data:[4600,4600,4600,4600,4600,4600],type:'line',
+      borderColor:'#A0B0C0',borderDash:[4,3],borderWidth:1.5,pointRadius:0,fill:false,yAxisID:'y'},
+  ]},options:{...baseOptions,scales:{
+    y:{grid:gridOpts,ticks:{callback:v=>v.toLocaleString()+' kt'}},
+    x:{grid:{display:false}}
+  }}});
+}
+
+function initScenChart(id){ renderScen(id); }
+
+
+// ── BREAKEVEN CALCULATOR ───────────────────────────────────────────────────
+function fv(id){return parseFloat(document.getElementById(id).value);}
+function sv(id,val){document.getElementById(id).textContent=val;}
+
+function calcBreakeven(){
+  const aceite=fv('sl_aceite'), factor=fv('sl_factor')/100;
+  const reg=fv('sl_precioreg'), fijos=fv('sl_fijos'), prima=fv('sl_prima');
+  const exportFob=fv('sl_export'), prodKt=fv('sl_prod');
+
+  sv('v_aceite', aceite.toLocaleString('es-AR'));
+  sv('v_precioreg', reg.toLocaleString('es-AR'));
+  sv('v_factor', (fv('sl_factor')/100).toFixed(2));
+  sv('v_fijos', fijos.toLocaleString('es-AR'));
+  sv('v_prima', prima);
+  sv('v_export', exportFob.toLocaleString('es-AR'));
+  sv('v_prod', prodKt.toLocaleString('es-AR'));
+
+  const costoMP = (aceite + prima) * factor;
+  const costoTotal = costoMP + fijos;
+  const margen = reg - costoTotal;
+  const margenExp = exportFob - costoTotal;
+  const pct = ((margen/reg)*100).toFixed(1);
+  const beAceite = (reg - fijos) / factor;
+  const beAceiteExp = (exportFob - fijos) / factor;
+  const resultAnual = (margen * prodKt * 1000 / 1e6).toFixed(1);
+  const ocio = ((1 - prodKt/3900)*100).toFixed(0);
+
+  const setVal=(id,val,threshG,threshR)=>{
+    const el=document.getElementById(id);
+    const num=parseFloat(val);
+    el.textContent=num>=0?'+'+num.toFixed(0):num.toFixed(0);
+    el.className='res-val'+(num>threshG?' g':num<threshR?' r':' a');
+  };
+
+  document.getElementById('r_costomp').textContent='USD '+costoMP.toFixed(0)+'/t';
+  document.getElementById('r_costo').textContent='USD '+costoTotal.toFixed(0)+'/t';
+  setVal('r_margen',margen,50,-50);
+  setVal('r_margenexp',margenExp,50,-50);
+  document.getElementById('r_beaceite').textContent='USD '+beAceite.toFixed(0)+'/t';
+  document.getElementById('r_beaceiteexp').textContent='USD '+beAceiteExp.toFixed(0)+'/t';
+
+  const pctEl=document.getElementById('r_pct');
+  pctEl.textContent=pct+'%';
+  pctEl.className='res-val'+(parseFloat(pct)>5?' g':parseFloat(pct)<0?' r':' a');
+
+  const anualEl=document.getElementById('r_anual');
+  anualEl.textContent='USD '+resultAnual+'M';
+  anualEl.className='res-val'+(parseFloat(resultAnual)>0?' g':' r');
+
+  document.getElementById('r_ocio').textContent=ocio+'%';
+  document.getElementById('r_mktaceite').textContent='USD '+aceite+'/t';
+
+  const statusEl=document.getElementById('r_status');
+  if(margen>100){statusEl.textContent='RENTABLE';statusEl.className='res-val g';}
+  else if(margen>0){statusEl.textContent='FRÁGIL';statusEl.className='res-val a';}
+  else{statusEl.textContent='PÉRDIDA';statusEl.className='res-val r';}
+
+  const statusExpEl=document.getElementById('r_statusexp');
+  if(margenExp>100){statusExpEl.textContent='RENTABLE';statusExpEl.className='res-val g';}
+  else if(margenExp>0){statusExpEl.textContent='FRÁGIL';statusExpEl.className='res-val a';}
+  else{statusExpEl.textContent='PÉRDIDA';statusExpEl.className='res-val r';}
+
+  // Update sensitivity chart
+  if(charts['chartSens']){
+    const aceiteRange=[];for(let a=700;a<=1400;a+=25)aceiteRange.push(a);
+    const margenes=aceiteRange.map(a=>(reg-(a*factor+fijos)).toFixed(0));
+    const margenesExp=aceiteRange.map(a=>(exportFob-(a*factor+fijos)).toFixed(0));
+    charts['chartSens'].data.labels=aceiteRange;
+    charts['chartSens'].data.datasets[0].data=margenes;
+    charts['chartSens'].data.datasets[1].data=margenesExp;
+    charts['chartSens'].update('none');
+  }
+}
+
+// ── HEATMAP ────────────────────────────────────────────────────────────────
+function buildHeatmap(){
+  const container=document.getElementById('heatmap-container');
+  if(!container||container.innerHTML!=='')return;
+  const prices_biodiesel=[800,880,960,1021,1150,1260,1371,1500,1700];
+  const prices_aceite=[700,800,850,900,950,1000,1050,1080,1100,1130,1176,1207,1300];
+  const fijos=250, factor=1.135;
+  let html='<table class="heatmap"><thead><tr><th class="row-head">P.Biodiesel ↓ / P.Aceite →</th>';
+  prices_aceite.forEach(a=>html+=`<th>${a.toLocaleString()}</th>`);
+  html+='</tr></thead><tbody>';
+  prices_biodiesel.forEach(b=>{
+    html+=`<tr><td class="row-label">${b.toLocaleString()}</td>`;
+    prices_aceite.forEach(a=>{
+      const m=Math.round(b-(a*factor+fijos));
+      let bg,col;
+      if(m>200){bg='#1A5C30';col='#FFFFFF';}
+      else if(m>100){bg='#2E7A44';col='#FFFFFF';}
+      else if(m>0){bg='#C8E8D2';col='#1A4A28';}
+      else if(m>-100){bg='#F5DEB0';col='#6B3A00';}
+      else if(m>-200){bg='#EDADA8';col='#6B0000';}
+      else{bg='#C84040';col='#FFFFFF';}
+      const isCurrent=(b===1371&&a===1130)||(b===1371&&a===1207);
+      const bold=isCurrent?'font-weight:800;outline:2px solid #0D1117;outline-offset:-2px;':'';
+      html+=`<td style="background:${bg};color:${col};${bold}">${m>0?'+':''}${m}</td>`;
+    });
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  container.innerHTML=html;
+}
+
+// ── WATERFALL ─────────────────────────────────────────────────────────────
+function buildWaterfall(){
+  const container=document.getElementById('waterfall-container');
+  if(!container||container.innerHTML!=='')return;
+  const isMobile=window.innerWidth<=768;
+  const LABEL_W = isMobile ? 0 : 240;
+  const VAL_W   = 64;
+  const PCT_W   = isMobile ? 0 : 34;
+  const GAP     = isMobile ? 6 : 10;
+  const TRACK   = Math.max(80, container.clientWidth - LABEL_W - VAL_W - PCT_W - GAP*3 - 8);
+
+  const items=[
+    {label:'Aceite de soja (1.130 USD/t × 1.135 factor)',val:1282,color:'#1A3F6F'},
+    {label:'Metanol (0.115 t × USD 530/t)',               val:61,  color:'#4A7AAA'},
+    {label:'Retorno de capital (3% oficial)',              val:44,  color:'#3A6A9A'},
+    {label:'Energía — gas + electricidad',                val:25,  color:'#6B9CC0'},
+    {label:'Amortización de capital',                     val:21,  color:'#7AAABF'},
+    {label:'Mano de obra',                                val:19,  color:'#8AB5D5'},
+    {label:'Logística, catalizador y otros',              val:13,  color:'#9DC5DD'},
+  ];
+  const total=items.reduce((s,i)=>s+i.val,0);
+
+  const rowStyle = isMobile
+    ? `display:flex;flex-direction:column;gap:2px;margin-bottom:9px`
+    : `display:flex;align-items:center;gap:${GAP}px;margin-bottom:3px`;
+  const labelStyle = isMobile
+    ? `font-family:var(--cond);font-size:10.5px;color:var(--muted);font-weight:500`
+    : `width:${LABEL_W}px;flex-shrink:0;text-align:right;color:var(--muted);font-family:var(--cond);font-size:11px;line-height:1.3;padding-right:2px`;
+  const trackRow = isMobile
+    ? `display:flex;align-items:center;gap:6px`
+    : `display:contents`;
+
+  let html=`<div style="font-family:var(--cond);font-size:12px;padding:4px 0">`;
+
+  if(!isMobile){
+    html+=`<div style="display:flex;align-items:center;gap:${GAP}px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--rule)">
+      <div style="width:${LABEL_W}px;flex-shrink:0;text-align:right;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">Componente</div>
+      <div style="width:${TRACK}px;flex-shrink:0;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-left:2px">Proporción</div>
+      <div style="width:${VAL_W}px;flex-shrink:0;text-align:right;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">USD/t</div>
+      <div style="width:${PCT_W}px;flex-shrink:0;text-align:right;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">%</div>
+    </div>`;
+  }
+
+  items.forEach(it=>{
+    const pct=(it.val/total*100);
+    const barW=Math.round(pct/100*TRACK);
+    html+=`<div style="${rowStyle}">
+      <div style="${labelStyle}">${it.label}</div>
+      <div style="${trackRow}">
+        <div style="width:${TRACK}px;flex-shrink:0;height:18px;background:var(--bg2);border:1px solid var(--rule2);position:relative">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:${barW}px;background:${it.color}"></div>
+        </div>
+        <div style="min-width:${VAL_W}px;text-align:right;font-weight:700;color:var(--ink);font-size:11.5px">${it.val}</div>
+        ${!isMobile?`<div style="width:${PCT_W}px;flex-shrink:0;text-align:right;color:var(--muted);font-size:10px">${pct.toFixed(1)}%</div>`:''}
+      </div>
+    </div>`;
+  });
+
+  html+=`<div style="height:1px;background:var(--ink);margin:8px 0 6px"></div>`;
+
+  const totRows=[
+    {lb:'COSTO BRUTO TOTAL',        val:`USD ${total}`,          valC:'var(--ink)',    bg:'var(--ink)',   bW:TRACK,                              bd:'',                         lbW:'bold'},
+    {lb:'Crédito glicerina',         val:'−USD 16',               valC:'var(--green)', bg:'var(--gfill)', bW:Math.round(16/total*TRACK),          bd:'1px solid var(--gborder)', lbW:'normal',lbC:'var(--green)'},
+    {lb:'COSTO NETO',                val:`USD ${total-16}`,       valC:'var(--ink)',   bg:'var(--bg3)',   bW:Math.round((total-16)/total*TRACK),  bd:'1px solid var(--rule)',    lbW:'bold'},
+    {lb:'PRECIO REGULADO (feb.26)',  val:'USD 1.371',             valC:'var(--accent)',bg:'var(--bfill)', bW:Math.round(1371/total*TRACK),         bd:'2px solid var(--accent)', lbW:'bold',lbC:'var(--accent)'},
+    {lb:`MARGEN NETO +${((1371-(total-16))/1371*100).toFixed(1)}%`,val:`+USD ${1371-(total-16)}`,valC:'var(--green)',bg:'var(--gfill)',bW:Math.round((1371-(total-16))/total*TRACK),bd:'2px solid var(--green)',lbW:'bold',lbC:'var(--green)'},
+  ];
+
+  totRows.forEach(r=>{
+    const lStyle=isMobile
+      ? `font-family:var(--cond);font-size:10.5px;font-weight:${r.lbW};color:${r.lbC||'var(--ink)'}`
+      : `width:${LABEL_W}px;flex-shrink:0;text-align:right;font-weight:${r.lbW};font-size:11px;color:${r.lbC||'var(--ink)'};font-family:var(--cond)`;
+    html+=`<div style="${rowStyle}">
+      <div style="${lStyle}">${r.lb}</div>
+      <div style="${trackRow}">
+        <div style="width:${TRACK}px;flex-shrink:0;height:18px;background:${r.bg};${r.bd?`border:${r.bd};`:''}position:relative"></div>
+        <div style="min-width:${VAL_W}px;text-align:right;font-weight:700;color:${r.valC};font-size:11.5px">${r.val}</div>
+        ${!isMobile?`<div style="width:${PCT_W}px"></div>`:''}
+      </div>
+    </div>`;
+  });
+
+  html+=`</div>`;
+  container.innerHTML=html;
+}
+
+// ── ALL CHARTS ─────────────────────────────────────────────────────────────
+let chartsInited={};
+function renderCharts(section){
+  if(section==='overview'&&!chartsInited.overview){
+    chartsInited.overview=true;
+    // Production historical
+    mkChart('chartProd',{type:'bar',data:{labels:['2017','2018','2019','2020','2021','2022','2023','2024','2025e'],
+      datasets:[{label:'Producción (Kt)',data:[3025,2100,1510,1150,1600,1820,872,1220,950],
+        backgroundColor:['#1A6B3C','#5090C8','#B05A00','#A02020','#5090C8','#1A6B3C','#A02020','#B05A00','#8B1A1A'],
+        borderRadius:3}]},
+      options:{...baseOptions,plugins:{...baseOptions.plugins,legend:{display:false}},scales:{y:{grid:gridOpts,ticks:{callback:v=>v.toLocaleString()+' kt'}},x:{grid:{display:false}}}}});
+    // Capacity vs production
+    mkChart('chartCap',{type:'bar',data:{labels:['2017','2018','2019','2020','2021','2022','2023','2024','2025e'],
+      datasets:[
+        {label:'Capacidad Instalada',data:[4600,4600,4600,4600,4600,4600,4600,4600,4600],backgroundColor:'rgba(45,110,168,0.15)',borderColor:'#2D6EA8',borderWidth:1,type:'line',fill:true},
+        {label:'Producción Real',data:[3025,2100,1510,1150,1600,1820,872,1220,950],backgroundColor:'#3A7EC0',borderRadius:2}
+      ]},options:{...baseOptions,scales:{y:{grid:gridOpts,ticks:{callback:v=>v.toLocaleString()+' kt'}},x:{grid:{display:false}}}}});
+  }
+  if(section==='costos'&&!chartsInited.costos){
+    chartsInited.costos=true;
+    mkChart('chartCostoDonut',{type:'doughnut',data:{labels:['Aceite soja','Metanol','Energía','MO','Amort.','Retorno cap.','Otros'],
+      datasets:[{data:[80,6,2.3,1.7,1.9,3,5.1],backgroundColor:['#B05A00','#2D6EA8','#1A3F6F','#1A6B3C','#5090C8','#6BAAD0','#7A9BB5'],borderWidth:0,hoverOffset:4}]},
+      options:{...baseOptions,cutout:'60%',plugins:{...baseOptions.plugins}}});
+    mkChart('chartCostoBar',{type:'bar',data:{
+      labels:['Aceite 850','Aceite 950','Aceite 1.000','Aceite 1.100','Aceite 1.207'],
+      datasets:[
+        {label:'Gran planta integrada',data:[1015,1128,1185,1299,1419],backgroundColor:'#3A7EC0',borderRadius:3},
+        {label:'Planta mediana',data:[1140,1270,1335,1465,1600],backgroundColor:'#C87020',borderRadius:3},
+        {label:'PyME chica',data:[1265,1408,1479,1621,1772],backgroundColor:'#B83030',borderRadius:3},
+        {label:'Precio regulado feb.26',data:[1371,1371,1371,1371,1371],type:'line',borderColor:'#1A3F6F',borderDash:[4,4],borderWidth:2,pointRadius:0}
+      ]},
+      options:{...baseOptions,scales:{y:{grid:gridOpts,ticks:{callback:v=>'USD '+v.toLocaleString()}},x:{grid:{display:false}}}}});
+    buildWaterfall();
+  }
+  if(section==='precios'&&!chartsInited.precios){
+    chartsInited.precios=true;
+    const meses=['Oct.24','Nov.24','Feb.25','May.25','Jul.25','Sep.25','Oct.25','Nov.25','Dic.25','Ene.26','Feb.26','Mar.26'];
+    const precReg=[881,940,900,960,1010,960,1126,1260,1300,1338,1371,1371];
+    const aceiteP=[900,940,880,930,1040,1070,1090,1090,1100,1120,1130,1207];
+    const margenGr=precReg.map((p,i)=>Math.round(p-aceiteP[i]*1.135-250));
+    mkChart('chartPrecioMarg',{type:'line',data:{labels:meses,datasets:[
+      {label:'Precio Regulado (USD/t)',data:precReg,borderColor:'#1A3F6F',backgroundColor:'rgba(26,63,111,0.07)',borderWidth:2.5,pointRadius:4,fill:true,tension:.3},
+      {label:'Aceite Soja FOB AR (USD/t)',data:aceiteP,borderColor:'#B05A00',backgroundColor:'rgba(180,90,0,0.07)',borderWidth:2,pointRadius:4,fill:true,tension:.3},
+      {label:'Margen Gran Planta (USD/t)',data:margenGr,borderColor:'#1A6B3C',backgroundColor:'rgba(26,107,60,0.08)',borderWidth:2,pointRadius:4,fill:true,tension:.3,yAxisID:'y2'},
+    ]},options:{...baseOptions,scales:{
+      y:{grid:gridOpts,ticks:{callback:v=>'USD '+v},title:{display:true,text:'USD/ton',color:'#7A9BB5'}},
+      y2:{position:'right',grid:{display:false},ticks:{callback:v=>(v>=0?'+':'')+v},title:{display:true,text:'Margen USD/ton',color:'#1A6B3C'}},
+      x:{grid:{display:false}}
+    }}});
+  }
+  if(section==='breakeven'&&!chartsInited.breakeven){
+    chartsInited.breakeven=true;
+    const aceiteRange=[];for(let a=700;a<=1400;a+=25)aceiteRange.push(a);
+    const reg=1371,fijos=250,factor=1.135,exportFob=970;
+    mkChart('chartSens',{type:'line',data:{labels:aceiteRange,datasets:[
+      {label:'Margen Mercado Interno (Planta grande)',data:aceiteRange.map(a=>(reg-(a*factor+fijos)).toFixed(0)),borderColor:'#5090C8',backgroundColor:'rgba(74,141,183,0.1)',borderWidth:2,pointRadius:0,fill:true,tension:.2},
+      {label:'Margen Exportación UE',data:aceiteRange.map(a=>(exportFob-(a*factor+fijos)).toFixed(0)),borderColor:'#B05A00',backgroundColor:'rgba(180,90,0,0.07)',borderWidth:2,pointRadius:0,fill:true,tension:.2},
+      {label:'Línea cero',data:aceiteRange.map(()=>0),borderColor:'rgba(231,76,60,0.6)',borderDash:[4,4],borderWidth:1,pointRadius:0},
+    ]},options:{...baseOptions,scales:{
+      y:{grid:gridOpts,ticks:{callback:v=>(v>=0?'+':'')+v},title:{display:true,text:'Margen (USD/ton)',color:'#7A9BB5'}},
+      x:{grid:{display:false},ticks:{maxTicksLimit:10},title:{display:true,text:'Precio Aceite Soja (USD/ton)',color:'#7A9BB5'}}
+    }}});
+    calcBreakeven();
+  }
+  if(section==='heatmap'&&!chartsInited.heatmap){
+    chartsInited.heatmap=true;
+    buildHeatmap();
+  }
+  if(section==='escenarios'&&!chartsInited.escenarios){
+    chartsInited.escenarios=true;
+    initScenChart('s0');
+    mkChart('chartEscComp',{type:'bar',data:{
+      labels:['Producción 2028e (Kt)','Exportaciones 2028e (Kt)','Divisas Export (USD M)','Ahorro Gasoil (USD M)','Empleo directo (miles)'],
+      datasets:[
+        {label:'Esc.0 Status Quo',data:[950,100,110,210,3.8],backgroundColor:'#A82020',borderRadius:3},
+        {label:'Esc.1 B10',data:[1800,400,420,350,7.0],backgroundColor:'#C06A10',borderRadius:3},
+        {label:'Esc.2 B15',data:[2300,750,790,520,10.0],backgroundColor:'#1A8040',borderRadius:3},
+        {label:'Esc.3 Cierre UE',data:[680,0,0,150,3.0],backgroundColor:'#8B1A1A',borderRadius:3},
+      ]},
+      options:{...baseOptions,scales:{y:{grid:gridOpts},x:{grid:{display:false}}}}});
+  }
+  if(section==='surtidor'&&!chartsInited.surtidor){ renderSurtidor(); buildHeatmapInfla(); calcInfla(); }
+  if(section==='exportacion'&&!chartsInited.exportacion){
+    chartsInited.exportacion=true;
+    mkChart('chartExpDest',{type:'bar',data:{labels:['2017','2018','2019','2020','2021','2022','2023','2024','2025e'],
+      datasets:[
+        {label:'UE',data:[1810,1240,710,400,820,1180,150,290,80],backgroundColor:'#2D6EA8',borderRadius:2},
+        {label:'EE.UU.',data:[200,0,0,0,0,0,0,0,0],backgroundColor:'#A02020',borderRadius:2},
+        {label:'Otros (Canadá, etc.)',data:[40,10,10,10,20,20,10,20,10],backgroundColor:'#8AC0DC',borderRadius:2},
+      ]},
+      options:{...baseOptions,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:gridOpts,ticks:{callback:v=>v.toLocaleString()+' kt'}}}}});
+    mkChart('chartExpPrecio',{type:'line',data:{
+      labels:['Aceite 700','Aceite 800','Aceite 850','Aceite 900','Aceite 950','Aceite 1000','Aceite 1050','Aceite 1100','Aceite 1130','Aceite 1207'],
+      datasets:[
+        {label:'Costo producción (gran planta)',data:[1045,1158,1215,1271,1328,1385,1441,1498,1531,1619],borderColor:'#B05A00',borderWidth:2,pointRadius:4,fill:false,tension:.3},
+        {label:'Precio piso UE (~USD 960/t)',data:[960,960,960,960,960,960,960,960,960,960],borderColor:'#5090C8',borderDash:[6,4],borderWidth:1.5,pointRadius:0},
+        {label:'Precio regulado interno (feb.26)',data:[1371,1371,1371,1371,1371,1371,1371,1371,1371,1371],borderColor:'#1A3F6F',borderDash:[4,4],borderWidth:2,pointRadius:0},
+      ]},
+      options:{...baseOptions,scales:{y:{grid:gridOpts,ticks:{callback:v=>'USD '+v.toLocaleString()}},x:{grid:{display:false}}}}});
+  }
+}
+
+
+// ── CALCULADORA INFLACIONARIA ──────────────────────────────────────────────
+function calcInfla(){
+  const gasoil = parseFloat(document.getElementById('bi_gasoil').value);
+  const inflMes = parseFloat(document.getElementById('bi_inflacion').value)/100;
+  const tc = parseFloat(document.getElementById('bi_tc').value);
+  const corte = parseFloat(document.getElementById('bi_corte').value)/100;
+  const aceite = parseFloat(document.getElementById('bi_aceite').value);
+
+  // Display slider values
+  document.getElementById('bv_gasoil').textContent = gasoil.toLocaleString('es-AR');
+  document.getElementById('bv_inflacion').textContent = (parseFloat(document.getElementById('bi_inflacion').value)).toFixed(1)+'%';
+  document.getElementById('bv_tc').textContent = tc.toLocaleString('es-AR');
+  document.getElementById('bv_corte').textContent = (corte*100).toFixed(1)+'%';
+  document.getElementById('bv_aceite').textContent = aceite.toLocaleString('es-AR');
+
+  // Price biodiesel in ARS/ton → ARS/L (density ~0.88 kg/L → 1 ton = 1136 L)
+  // Precio bio USD/t → ARS/t → ARS/L
+  // Biodiesel precio oficial feb26: USD 1371/t → ARS/L = 1371*1344/1136 = 1620 ARS/L
+  const biodieselUSDt = (aceite * 1.135 + 250); // costo aprox USD/t
+  // But regulated price (feb26 = 1371 USD/t). Use regulated as proxy.
+  // For slider, assume regulated ≈ cost * 1.12 (margin)
+  const bioRegUSDt = biodieselUSDt * 1.07;
+  const bioARSt = bioRegUSDt * tc;
+  const bioARSL = bioARSt / 1136; // ARS per litre
+
+  // Gasoil sin bio = gasoil (input = precio fósil base sin bio component)
+  // precio_final = gasoil*(1-corte) + bio*corte
+  const gasoilConBio = gasoil*(1-corte) + bioARSL*corte;
+  const gasoilSinBio = gasoil;
+
+  // Breakeven inflacionario: qué precio de bio (ARS/L) hace que gasoil_con_bio = gasoil * (1+inflMes)
+  // gasoil*(1-corte) + BE_bio*corte = gasoil*(1+inflMes)
+  // BE_bio = (gasoil*(1+inflMes) - gasoil*(1-corte)) / corte
+  // BE_bio = gasoil*(inflMes + corte) / corte
+  const bePrecioARSL = gasoil*(inflMes + corte) / corte;
+  const bePrecioUSDt = (bePrecioARSL * 1136) / tc;
+
+  const compBioEnGasoil = bioARSL * corte;
+  const impactoVsSinBio = ((gasoilConBio - gasoilSinBio) / gasoilSinBio * 100);
+  const diffBioVsBE = ((bioARSL - bePrecioARSL) / bePrecioARSL * 100);
+
+  const fmt = v => '$'+Math.round(v).toLocaleString('es-AR');
+  const fmtUSD = v => 'USD '+Math.round(v).toLocaleString('es-AR');
+  const fmtPct = v => (v>0?'+':'')+v.toFixed(2)+'%';
+
+  document.getElementById('ir_bioaprox').textContent = fmt(bioARSL)+'/L';
+  document.getElementById('ir_compbio').textContent = fmt(compBioEnGasoil)+'/L';
+  document.getElementById('ir_gasoilcon').textContent = fmt(gasoilConBio)+'/L';
+  document.getElementById('ir_sinbio').textContent = fmt(gasoilSinBio)+'/L';
+
+  const beEl = document.getElementById('ir_beprecio');
+  beEl.textContent = fmt(bePrecioARSL)+'/L';
+  beEl.className = 'res-val'+(bioARSL <= bePrecioARSL ? ' g' : ' r');
+
+  const beUSDEl = document.getElementById('ir_beusd');
+  beUSDEl.textContent = fmtUSD(bePrecioUSDt)+'/t';
+  beUSDEl.className = 'res-val w';
+
+  const diffEl = document.getElementById('ir_diff');
+  diffEl.textContent = (diffBioVsBE > 0 ? '+' : '') + diffBioVsBE.toFixed(1)+'%';
+  diffEl.className = 'res-val'+(diffBioVsBE <= 0 ? ' g' : diffBioVsBE < 15 ? ' a' : ' r');
+
+  const impactEl = document.getElementById('ir_impact');
+  impactEl.textContent = fmtPct(impactoVsSinBio);
+  impactEl.className = 'res-val'+(impactoVsSinBio < 2 ? ' g' : impactoVsSinBio < 5 ? ' a' : ' r');
+
+  const statusEl = document.getElementById('ir_status');
+  if(bioARSL <= bePrecioARSL){statusEl.textContent='NEUTRO ✓';statusEl.className='res-val g';}
+  else if(impactoVsSinBio < 5){statusEl.textContent='FRÁGIL';statusEl.className='res-val a';}
+  else{statusEl.textContent='INFLACIONARIO';statusEl.className='res-val r';}
+
+  // Headroom: how much corte can increase without busting inflation
+  // gasoil*(1-c_new) + bioARSL*c_new = gasoil*(1+inflMes)
+  // c_new = gasoil*inflMes / (bioARSL - gasoil)
+  const headroomCorte = bioARSL > gasoil ? gasoil*inflMes / (bioARSL - gasoil) * 100 : 15;
+  const hrEl = document.getElementById('ir_headroom');
+  hrEl.textContent = Math.max(0, headroomCorte - corte*100).toFixed(1)+' pp adicionales';
+  hrEl.className = 'res-val'+(headroomCorte > corte*100+3 ? ' g' : headroomCorte > corte*100 ? ' a' : ' r');
+}
+
+// ── HEATMAP INFLACIONARIO ──────────────────────────────────────────────────
+function buildHeatmapInfla(){
+  const container = document.getElementById('heatmap-infla');
+  if(!container || container.innerHTML !== '') return;
+  const cortes = [3, 5, 7, 7.5, 8, 10, 12, 15];
+  const bioPrecios = [900, 1000, 1100, 1200, 1300, 1407, 1500, 1600, 1700, 1800, 1900, 2000, 2200];
+  const gasoilBase = 1588; // ARS/L fósil puro
+  const inflRef = 2.0; // % meta mensual
+
+  let html = '<table class="heatmap"><thead><tr><th class="row-head">Corte (%) ↓ / Bio ARS/L →</th>';
+  bioPrecios.forEach(b => html += `<th>${b.toLocaleString()}</th>`);
+  html += '</tr></thead><tbody>';
+
+  cortes.forEach(c => {
+    html += `<tr><td class="row-label">${c}% corte</td>`;
+    bioPrecios.forEach(bARS => {
+      const precioFinal = gasoilBase*(1-c/100) + bARS*(c/100);
+      const impacto = ((precioFinal - gasoilBase) / gasoilBase) * 100;
+      let bg, col;
+      if(impacto < 0){ bg='#1A5C30'; col='#FFFFFF'; }
+      else if(impacto < inflRef){ bg='#2E7A44'; col='#FFFFFF'; }
+      else if(impacto < 3){ bg='#C8E8D2'; col='#1A4A28'; }
+      else if(impacto < 5){ bg='#F5DEB0'; col='#6B3A00'; }
+      else if(impacto < 8){ bg='#EDADA8'; col='#6B0000'; }
+      else { bg='#C84040'; col='#FFFFFF'; }
+      const isCurrent = (c===7.5 && bARS===1407);
+      const bold = isCurrent ? 'font-weight:800;outline:2px solid #0D1117;outline-offset:-2px;' : '';
+      html += `<td style="background:${bg};color:${col};${bold}">${impacto > 0 ? '+' : ''}${impacto.toFixed(1)}%</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+// ── SURTIDOR CHARTS ────────────────────────────────────────────────────────
+function renderSurtidor(){
+  if(chartsInited.surtidor) return;
+  chartsInited.surtidor = true;
+
+  const meses = ['Ene.25','Feb.25','Mar.25','Abr.25','May.25','Jun.25','Jul.25','Ago.25','Sep.25','Oct.25','Nov.25','Dic.25','Ene.26','Feb.26'];
+  const gasoilTotal = [1143,1190,1240,1290,1330,1370,1450,1520,1540,1580,1610,1645,1658,1693];
+  const compBio = [54,56,58,61,63,65,68,71,70,73,72,74,105,105];
+  const gasoilSinBio = gasoilTotal.map((g,i) => g - compBio[i]);
+
+  mkChart('chartSurtHist',{type:'bar',data:{labels:meses,datasets:[
+    {label:'Componente biodiesel (ARS/L)',data:compBio,backgroundColor:'rgba(240,192,64,0.75)',borderRadius:2,stack:'a'},
+    {label:'Resto gasoil fósil+impuestos+márgenes (ARS/L)',data:gasoilSinBio,backgroundColor:'#4A84B8',borderRadius:2,stack:'a'},
+    {label:'Precio total gasoil (ARS/L)',data:gasoilTotal,type:'line',borderColor:'rgba(13,17,23,0.3)',borderWidth:1.5,pointRadius:3,fill:false,stack:undefined},
+  ]},options:{...baseOptions,scales:{
+    x:{stacked:true,grid:{display:false}},
+    y:{stacked:true,grid:gridOpts,ticks:{callback:v=>'$'+v.toLocaleString()}}
+  }}});
+
+  const cortesRange = [0,3,5,7,7.5,10,12,15];
+  const aceiteScenarios = [
+    {label:'Aceite USD 750/t → bio ~ARS 890/L', bio:890, color:'#1A6B3C'},
+    {label:'Aceite USD 900/t → bio ~ARS 1.070/L', bio:1070, color:'#5090C8'},
+    {label:'Aceite USD 1.050/t → bio ~ARS 1.250/L', bio:1250, color:'#1A3F6F'},
+    {label:'Aceite USD 1.130/t (feb.26) → bio ~ARS 1.407/L', bio:1407, color:'#B05A00'},
+    {label:'Aceite USD 1.207/t (mar.26) → bio ~ARS 1.624/L', bio:1624, color:'#A02020'},
+  ];
+  const gasoilBase = 1588;
+  mkChart('chartCorteSim',{type:'line',data:{labels:cortesRange.map(c=>c+'%'),datasets:[
+    ...aceiteScenarios.map(s=>({
+      label:s.label,
+      data:cortesRange.map(c=>((gasoilBase*(1-c/100)+s.bio*(c/100))-gasoilBase)/gasoilBase*100),
+      borderColor:s.color,backgroundColor:'transparent',borderWidth:2,pointRadius:3,tension:.3
+    })),
+    {label:'Meta inflación mensual 2%',data:cortesRange.map(()=>2),borderColor:'rgba(255,255,255,0.3)',borderDash:[4,4],borderWidth:1,pointRadius:0},
+  ]},options:{...baseOptions,scales:{
+    y:{grid:gridOpts,ticks:{callback:v=>(v>0?'+':'')+v.toFixed(1)+'%'},title:{display:true,text:'Impacto en precio gasoil (%)',color:'#7A9BB5'}},
+    x:{grid:{display:false},title:{display:true,text:'Nivel de corte biodiesel',color:'#7A9BB5'}}
+  }}});
+
+  mkChart('chartAnat',{type:'doughnut',data:{labels:['Crudo + Refinería','ICL (Imp. Combustibles)','IVA 21%','Imp. CO₂ (IDC)','Tasas provinciales','★ Componente Biodiesel','Distribución','Margen EESS'],
+    datasets:[{data:[629,298,182,116,132,105,132,99],backgroundColor:['#2D6EA8','#1A3F6F','#5090C8','#0D1117','#3A6A87','#1A3F6F','#6BAAD0','#7A9BB5'],borderWidth:0,hoverOffset:8}]},
+    options:{...baseOptions,cutout:'55%',plugins:{...baseOptions.plugins,legend:{...baseOptions.plugins.legend,position:'right',labels:{...baseOptions.plugins.legend.labels,font:{size:10}}}}}});
+
+  const mesesBio = ['Ene.24','Mar.24','May.24','Jul.24','Sep.24','Nov.24','Ene.25','Mar.25','May.25','Jul.25','Sep.25','Nov.25','Ene.26','Feb.26'];
+  const compBioHist = [48,51,54,57,60,63,56,58,60,64,60,72,105,105];
+  const pctGasoil = [3.8,3.9,4.0,4.1,4.1,4.4,4.5,4.6,4.7,4.8,4.4,4.9,6.7,6.2];
+  mkChart('chartCompBio',{type:'bar',data:{labels:mesesBio,datasets:[
+    {label:'Componente bio en gasoil (ARS/L)',data:compBioHist,backgroundColor:'rgba(26,63,111,0.5)',borderRadius:3,yAxisID:'y'},
+    {label:'% del precio final',data:pctGasoil,type:'line',borderColor:'#B05A00',borderWidth:2,pointRadius:3,fill:false,yAxisID:'y2'},
+  ]},options:{...baseOptions,scales:{
+    y:{grid:gridOpts,ticks:{callback:v=>'$'+v},title:{display:true,text:'ARS/litro',color:'#7A9BB5'}},
+    y2:{position:'right',grid:{display:false},ticks:{callback:v=>v+'%'},title:{display:true,text:'% precio final',color:'#B05A00'}},
+    x:{grid:{display:false}}
+  }}});
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  renderCharts('overview');
+  calcBreakeven();
+});
+
+// ── THEME TOGGLE ───────────────────────────────────────────────────────────
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  const next=isDark?'light':'dark';
+  html.setAttribute('data-theme',next);
+  try{localStorage.setItem('ffa-theme',next)}catch(e){}
+  // Redraw all active charts so colors update
+  Object.keys(charts).forEach(id=>{
+    if(charts[id]) charts[id].update();
+  });
+}
+// Apply saved theme on load (before paint)
+(function(){
+  try{
+    const saved=localStorage.getItem('ffa-theme');
+    if(saved==='dark') document.documentElement.setAttribute('data-theme','dark');
+  }catch(e){}
+})();
+
+// ── SURTIDOR SECTION ────────────────────────────────────────────────────────
+const DENS = 882;
+
+
+</script>
+</body>
+</html>
